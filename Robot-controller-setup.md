@@ -26,7 +26,7 @@ Normally the Hokuyo sensors are mapped as _ttyATM[0-9]_ in detected order. In or
 ```bash
 sudo echo 'KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0666", GROUP="dialout", PROGRAM="/opt/ros/hydro/env.sh rosrun hokuyo_node getID %N q", SYMLINK+="sensors/hokuyo_%c"' > /etc/udev/rules.d/60-hokuyo.rules
 ```
-This maps Hokuyo sensors to _/dev/sensors_ with the name _hokuyo_[ID]_. 
+This maps Hokuyo sensors to _/dev/sensors_ with the name _hokuyo[ID]_. 
 
 ## Eth0 without root
 The youbot_driver_ros_interface creates an executable which needs raw access to the eth0 interface. This is however reserved to root users. In order to allow access without root permissions we need to add permissions to the executable. do this from the root of the catkin workspace:
