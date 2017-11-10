@@ -1,9 +1,9 @@
 # Launch file template engine
 Though the launch file mechanism of ROS is powerful it lacks one feature. Creating a parameter file and using it in the launch files. In order to make this possible a simple templating engine has been created in bash. It’s usage is quite simple. 
 
-The faw package contains two folders; launch and templates. The launch directory is ROS’ default launch file location and this is where the template engine will place the generated files. The templates directory contains the templates for launch files. Note that files have the templates extension, not the launch extension. This is important because the template engine searches for files with the template extension.
+The faw package contains two folders; launch and templates. The launch directory is ROS’ default launch file location and this is where the template engine will place the generated files. The templates directory contains the templates for launch files. Note that files have the `.template` extension, not the launch extension. This is important because the template engine searches for files with the template extension.
 
-**Example of a .templates file**
+**Example of a .template file**
 ```
 <?xml version="1.0"?>
 <launch>
