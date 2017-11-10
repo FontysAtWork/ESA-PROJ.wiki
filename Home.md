@@ -9,6 +9,7 @@ The repository itself is the catkin workspace, so you can work right in the clon
 
 # Template files
 Check the [[Template file page|Template-file]] for information on why we use template files to create launch files and how they are structured.
+
 In order to set up the launch files with params from another file, execute `src/youbot/faw/templates/build_launch.sh`.
 
 Then, run everything with `roslaunch faw <file>.launch`. Note that only relevant launch files are listed as dependencies of those launch files are with the .include extensions.
