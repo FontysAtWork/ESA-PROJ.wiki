@@ -10,7 +10,7 @@ The faw package contains two folders; launch and templates. The launch directory
     <include file="${TMP}" />
 </launch>
 ```    
-As you can see it is just a plain launch file. The only difference is the ${TMP} tag. When the template engine is executed it will replace this tag with the corresponding value in params.sh. This file has the following structure:
+As you can see it is just a plain launch file. The only difference is the `${TMP}` tag. When the template engine is executed it will replace this tag with the corresponding value in params.sh. This file has the following structure:
 
 ```
 #Comment only files are allowed
