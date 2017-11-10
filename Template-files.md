@@ -11,10 +11,10 @@ The file consists of key value pairs divided by an equal sign. It is possible to
 
 
 
-##Folder support
+## Folder support
 The template engine has support for folder structures. For this to work simply create a subfolder in the templates directory and place the desired template files in that folder. When executing the template engine it will create the same file and folder structure in the launch directory.
 
-##Executing the template engine
+## Executing the template engine
 Executing the template engine is quite simple. To execute run the build_launch shell script from the templates folder. 
 
 ./build_launch.sh
