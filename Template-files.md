@@ -4,7 +4,7 @@ Though the launch file mechanism of ROS is powerful it lacks one feature. Creati
 The faw package contains two folders; launch and templates. The launch directory is ROS’ default launch file location and this is where the template engine will place the generated files. The templates directory contains the templates for launch files. Note that files have the `.template` extension, not the launch extension. This is important because the template engine searches for files with the template extension.
 
 **Example of a .template file**
-```
+```xml
 <?xml version="1.0"?>
 <launch>
     <include file="${TMP}" />
@@ -18,7 +18,7 @@ TMP="Example variable" #Example comment
 ```
 The file consists of key value pairs divided by an equal sign. It is possible to place comments by prepending with the `#` character. Note that when using ROS macros the dollar sign needs to be prepended with an backslash character. For Example:
 
-```
+```xml
 #Comment only files are allowed
 TMP="\$(find faw)" #Example comment
 ```
