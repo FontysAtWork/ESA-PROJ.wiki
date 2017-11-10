@@ -12,13 +12,13 @@ The faw package contains two folders; launch and templates. The launch directory
 ```    
 As you can see it is just a plain launch file. The only difference is the `${TMP}` tag. When the template engine is executed it will replace this tag with the corresponding value in params.sh. This file has the following structure:
 
-```
+```sh
 #Comment only files are allowed
 TMP="Example variable" #Example comment
 ```
 The file consists of key value pairs divided by an equal sign. It is possible to place comments by prepending with the `#` character. Note that when using ROS macros the dollar sign needs to be prepended with an backslash character. For Example:
 
-```xml
+```sh
 #Comment only files are allowed
 TMP="\$(find faw)" #Example comment
 ```
