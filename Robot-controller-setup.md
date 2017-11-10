@@ -1,4 +1,4 @@
-# Robot controll OS setup
+# Robot controller OS setup
 
 The current repository version uses ROS indigo (Ubuntu 14.04). This is still used because of dependencies which are not yet available for Kinetic.
 
