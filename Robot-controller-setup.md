@@ -12,7 +12,7 @@ rosdep install --from-paths src --ignore-src -r -y
 Unfortunately rosdep does not recognize all dependencies for some reason. Use the following command to install them:
 
 ```bash
-sudo apt install ros-indigo-teleop-twist-key ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon
+sudo apt install ros-indigo-teleop-twist-key ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon ros-indigo-map-server ros-indigo-laser-scan-matcher ros-indigo-teleop-twist-joy
 ```
 Now build the project with catkin_make.
 
