@@ -43,7 +43,9 @@ As shown in the image the /scan_front and /scan_back topics are interpolated int
 </node>
 ```
 
-Though this seemed to work at first we noticed that over time a non-correctable drift accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the robot gradually lost it's position in the map. After a lot of troubleshooting we discovered that the  
+Though this seemed to work at first we noticed that over time a non-correctable drift in the rotation accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the Youbotgradually lost it's position in the map. It was most noticeable when rotating the Youbot in place. After a lot of troubleshooting we discovered that the interpolation algorithm in the laserscan_multi_merger node was the culprit. We decided to inspect the codebase of other teams for inspiration. Especially when we looked at the [hokuyo.launch](https://github.com/swarmlab/swarmlabatwork/blob/master/slaw_bringup/launch/hokuyo.launch) file from the Swarmlab@Work team we noticed they combined the topics with the [relay](http://wiki.ros.org/topic_tools/relay) node. After trying this approach we noticed that the drift was gone. 
+
+
 
 
 
