@@ -6,7 +6,7 @@ The Light Detection And Ranging (LiDAR) sensors are the main source of localizat
 |  Back    |  0.335m  |    0m    |  -0.025m |   0 rad    |   3.14 rad   |   3.14 rad  |
 
 ## ROS transform publishers
-In order for the lidar localization to work ROS needs to know the position of the LiDARs in respect to the base_link transform frame. This is done by creating static transform publishers. They are created in the [lasers.template](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/youbot/faw/templates/youbot_hardware/lasers.template) file. 
+In order for the LiDAR localization to work ROS needs to know the position of the LiDARs in respect to the `base_link` transform frame. This is done by creating static transform publishers. They are created in the [lasers.template](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/youbot/faw/templates/youbot_hardware/lasers.template) file. 
 
 ``` XML
 <!-- front laser -->
@@ -28,7 +28,7 @@ TODO: Still need to test alternatives to Hokuyo node driver!
 
 
 ## Remapping LiDAR topics
-The driver nodes for the LiDARs publish the information on separate ROS topics (/scan_front and /scan_back). However AMCL only excepts one source for laser scans. This means they need to be combined. We first approached this by using the laserscan_multi_merger node from the [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) package. 
+The driver nodes for the LiDARs publish the information on separate ROS topics (`/scan_front` and `/scan_back`). However AMCL only excepts one source for laser scans. This means they need to be combined. We first approached this by using the laserscan_multi_merger node from the [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) package. 
 
 ![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/lidars/laserscan_multi_merger%20lay-out.png)
 
@@ -43,11 +43,11 @@ As shown in the image the /scan_front and /scan_back topics are interpolated int
 </node>
 ```
 
-Though this seemed to work at first we noticed that over time a non-correctable drift in the rotation accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the Youbotgradually lost it's position in the map. It was most noticeable when rotating the Youbot in place. After a lot of troubleshooting we discovered that the interpolation algorithm in the laserscan_multi_merger node was the culprit. We decided to inspect the codebase of other teams for inspiration. Especially when we looked at the [hokuyo.launch](https://github.com/swarmlab/swarmlabatwork/blob/master/slaw_bringup/launch/hokuyo.launch) file from the Swarmlab@Work team we noticed they combined the topics with the [relay](http://wiki.ros.org/topic_tools/relay) node. 
+Though this seemed to work at first we noticed that over time a non-correctable drift in the rotation accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the Youbot gradually lost it's position in the map. It was most noticeable when rotating the Youbot in place. After a lot of troubleshooting we discovered that the interpolation algorithm in the laserscan_multi_merger node was the culprit. We decided to inspect the codebase of other teams for inspiration. Especially when we looked at the [hokuyo.launch](https://github.com/swarmlab/swarmlabatwork/blob/master/slaw_bringup/launch/hokuyo.launch) file from the Swarmlab@Work team we noticed they combined the topics with the [relay](http://wiki.ros.org/topic_tools/relay) node. 
 
 ![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/lidars/combining_lidars.png)
 
-The difference is that this technique alternately copies the /scan_front and scan_back LiDAR data in the same topic (/scan_combined). This can work because the messages are stamped with a header that uniquely identifies them. Apparently AMCL can is able to differentiate the data on this header (it isn't documented on the ROS wiki). After trying this approach we noticed that the drift was gone. Well it still drifts a little when rotating in place. However it corrects itself when moving more linear. The relay nodes are created in the [lasers.template](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/youbot/faw/templates/youbot_hardware/lasers.template) file using the following code:
+The difference is that this technique alternately copies the `/scan_front` and `/scan_back` LiDAR data in the same topic (`/scan_combined`). This can work because the messages are stamped with a header that uniquely identifies them. Apparently AMCL can is able to differentiate the data on this header (it isn't documented on the ROS wiki). After trying this approach we noticed that the drift was gone. Well it still drifts a little when rotating in place. However it corrects itself when moving more linear. The relay nodes are created in the [lasers.template](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/youbot/faw/templates/youbot_hardware/lasers.template) file using the following code:
 
 ``` XML
 <node pkg="topic_tools" type="relay" name="relay_hokuyo_front" 
