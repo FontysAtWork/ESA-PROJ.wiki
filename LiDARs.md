@@ -9,17 +9,15 @@ ROS transform publishers
 In order for the lidar localization to work ROS needs to know the position of the LiDARs in respect to the base_link transform frame. This is done by creating static transform publishers. They are created in the lasers.template file (youbot_hardware directory). 
 
 ``` XML
+<!-- front laser -->
+<node pkg="tf" type="static_transform_publisher"
+   name="hokuyo_front_broadcaster"
+   args="0.338 0 -0.025 0 0 0 base_link hokuyo_front_link 100" />
 
-    <!-- front laser -->
-    <node pkg="tf" type="static_transform_publisher"
-        name="hokuyo_front_broadcaster"
-        args="0.338 0 -0.025 0 0 0 base_link hokuyo_front_link 100" />
-
-    <!-- back laser -->
-    <node pkg="tf" type="static_transform_publisher"
-        name="hokuyo_back_broadcaster"
-        args="-0.335 0 -0.025 0 3.14 3.14 base_link hokuyo_back_link 100" />
-
+<!-- back laser -->
+<node pkg="tf" type="static_transform_publisher"
+   name="hokuyo_back_broadcaster"
+   args="-0.335 0 -0.025 0 3.14 3.14 base_link hokuyo_back_link 100" />
 ```
 
 Note that the back laser has a rotation in the roll and pitch angles and not in the yaw (which would be the more logical and obvious choice). This however resulted in strange behaviour (the back LiDAR data was slightly rotated in the yaw direction). It was possible to correct this by adjusting the yaw. But that would give a confusing setting for others. After examining the Youbot examples we noticed they rotated the pitch roll rotation instead.
