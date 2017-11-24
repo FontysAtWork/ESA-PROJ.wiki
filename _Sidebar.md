@@ -1,6 +1,6 @@
 * Navigation stack
   * TF structure
-  * Move base:
+  * [[Move base|Move-Base]]:
     * [[Local Planner|Local-Planner]]
     * [[Global Planner|Global-Planner]]
     * [[Move Base config|Move-Base-Config]]
@@ -9,7 +9,7 @@
   * [[Map Server|Map-Server]]
   * [[Odometry (see sensors)|Odometry]]
   * Sensors used
-    * [[LiDARs|Lidars]]
+    * [[LiDARs|LiDARs]]
     * [[IMU|IMU]]
     * [[Odometry|Odometry]]
   * [[Gmapping SLAM|Gmapping-Slam]] (creating the map)
