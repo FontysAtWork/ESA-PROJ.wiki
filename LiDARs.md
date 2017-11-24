@@ -28,4 +28,4 @@ TODO: Still need to test alternatives to Hokuyo node driver!
 
 
 ## Remapping LiDAR topics
-The driver nodes for the LiDARs publish the information on separate ROS topics (/scan_front and /scan_back). However AMCL only excepts one source for laser scans. This means they need to be combined. We first approached this by using the laserscan_multi_merger node from the ira_laser_tools package. 
+The driver nodes for the LiDARs publish the information on separate ROS topics (/scan_front and /scan_back). However AMCL only excepts one source for laser scans. This means they need to be combined. We first approached this by using the laserscan_multi_merger node from the [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) package. 
