@@ -47,7 +47,14 @@ Though this seemed to work at first we noticed that over time a non-correctable 
 
 ![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/lidars/combining_lidars.png)
 
-The difference is that this technique alternately copies the /scan_front and scan_back LiDAR data in the same topic (/scan_combined). This can work because the messages are stamped with a header that uniquely identifies them. Apparently AMCL can is able to differentiate the data on this header (it isn't documented on the ROS wiki). After trying this approach we noticed that the drift was gone. Well it still drifts a little when rotating in place. However it corrects itself when moving more linear. 
+The difference is that this technique alternately copies the /scan_front and scan_back LiDAR data in the same topic (/scan_combined). This can work because the messages are stamped with a header that uniquely identifies them. Apparently AMCL can is able to differentiate the data on this header (it isn't documented on the ROS wiki). After trying this approach we noticed that the drift was gone. Well it still drifts a little when rotating in place. However it corrects itself when moving more linear. The relay nodes are created in the lasers.template file (youbot_hardware directory) using the following code:
+
+``` XML
+<node pkg="topic_tools" type="relay" name="relay_hokuyo_front" 
+      args="/scan_front /scan_combined" />
+<node pkg="topic_tools" type="relay" name="relay_hokuyo_rear" 
+      args="/scan_back /scan_combined" />
+```
 
 
 
