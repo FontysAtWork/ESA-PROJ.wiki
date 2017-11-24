@@ -43,7 +43,11 @@ As shown in the image the /scan_front and /scan_back topics are interpolated int
 </node>
 ```
 
-Though this seemed to work at first we noticed that over time a non-correctable drift in the rotation accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the Youbotgradually lost it's position in the map. It was most noticeable when rotating the Youbot in place. After a lot of troubleshooting we discovered that the interpolation algorithm in the laserscan_multi_merger node was the culprit. We decided to inspect the codebase of other teams for inspiration. Especially when we looked at the [hokuyo.launch](https://github.com/swarmlab/swarmlabatwork/blob/master/slaw_bringup/launch/hokuyo.launch) file from the Swarmlab@Work team we noticed they combined the topics with the [relay](http://wiki.ros.org/topic_tools/relay) node. After trying this approach we noticed that the drift was gone. 
+Though this seemed to work at first we noticed that over time a non-correctable drift in the rotation accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the Youbotgradually lost it's position in the map. It was most noticeable when rotating the Youbot in place. After a lot of troubleshooting we discovered that the interpolation algorithm in the laserscan_multi_merger node was the culprit. We decided to inspect the codebase of other teams for inspiration. Especially when we looked at the [hokuyo.launch](https://github.com/swarmlab/swarmlabatwork/blob/master/slaw_bringup/launch/hokuyo.launch) file from the Swarmlab@Work team we noticed they combined the topics with the [relay](http://wiki.ros.org/topic_tools/relay) node. 
+
+![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/lidars/combining_lidars.png)
+
+The difference is that this technique alternately copies the /scan_front and scan_back LiDAR data in the same topic (/scan_combined). This can work because the messages are stamped with a header that uniquely identifies them. Apparently AMCL can is able to differentiate the data on this header (it isn't documented on the ROS wiki). After trying this approach we noticed that the drift was gone. Well it still drifts a little when rotating in place. However it corrects itself when moving more linear. 
 
 
 
