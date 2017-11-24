@@ -6,7 +6,7 @@ We currently use the standard [local planner](http://wiki.ros.org/base_local_pla
 ## Configuration  
 
 ## Parameters
-The following parameters differ from their defaults. 
+The following parameters differ from their defaults.   
 ***leg uit waarom veranderd is***
 
 ### Robot Configuration Parameters
@@ -63,10 +63,10 @@ The number of samples to use when exploring the x velocity space
 The number of samples to use when exploring the theta velocity space
 
 ### Trajectory Scoring Parameters
-    ***fix en vogel uit waar deze parameter bij horen***
-    goal_distance_bias: 0.8  
-    path_distance_bias: 0.6 
-    heading_lookahead: 0.325 
+***fix en vogel uit waar deze parameters bij horen***
+goal_distance_bias: 0.8  
+path_distance_bias: 0.6 
+heading_lookahead: 0.325 
 
 `~<name>/occdist_scale (double, default: 0.01)`  
 The weighting for how much the controller should attempt to avoid obstacles
