@@ -40,3 +40,22 @@ The minimum rotational velocity allowed for the base while performing in-place r
 
 ### TrajectoryPlannerROS Parameters
 
+`~<name>/yaw_goal_tolerance (double, default: 0.05)`  
+The tolerance in radians for the controller in yaw/rotation when achieving its goal
+
+`~<name>/xy_goal_tolerance (double, default: 0.10)`  
+The tolerance in meters for the controller in the x & y distance when achieving a goal
+
+### Forward Simulation Parameters
+
+`~<name>/sim_time (double, default: 1.0)`   
+The amount of time to forward-simulate trajectories in seconds
+
+`~<name>/sim_granularity (double, default: 0.025)`  
+The step size, in meters, to take between points on a given trajectory
+
+`~<name>/vx_samples (integer, default: 3)`  
+The number of samples to use when exploring the x velocity space
+
+`~<name>/vtheta_samples (integer, default: 20)`  
+The number of samples to use when exploring the theta velocity space
