@@ -10,13 +10,13 @@ The following parameters differ from their defaults.
 
 ### Robot Configuration Parameters
 
-`~<name>/acc_lim_x (double, default: 2.5)`  
+`~<name>/acc_lim_x (double, 0.5)`  
 The x acceleration limit of the robot in meters/sec^2
 
-`~<name>/acc_lim_y (double, default: 2.5)`  
+`~<name>/acc_lim_y (double, 0.5)`  
 The y acceleration limit of the robot in meters/sec^2
 
-`~<name>/max_vel_x (double, default: 0.5)`  
+`~<name>/max_vel_x (double, 0.3)`  
 The maximum forward velocity allowed for the base in meters/sec
 
 `~<name>/min_vel_x (double, default: 0.1)`  
@@ -29,13 +29,14 @@ Speed used for driving during escapes in meters/sec. Note that it must be negati
 Determines whether velocity commands are generated for a holonomic or non-holonomic robot. For holonomic robots, strafing velocity commands may be issued to the base. For non-holonomic robots, no strafing velocity commands will be issued.
 
 ### TrajectoryPlannerROS Parameters
+
 `~### TrajectoryPlannerROS Parameters<name>/acc_lim_th (double, default: 3.2)`  
 The rotational acceleration limit of the robot in radians/sec^2
 
 `~TrajectoryPlannerROS/max_rotational_vel (double, default: 1.0)`  
 The maximum rotational velocity allowed for the base in radians/sec
 
-`~TrajectoryPlannerROS/min_in_place_rotational_vel (double, default: 0.4)`  
+`~TrajectoryPlannerROS/min_in_place_rotational_vel (double, 0.05)`  
 The minimum rotational velocity allowed for the base while performing in-place rotations in radians/sec
 
 ### TrajectoryPlannerROS Parameters
@@ -48,7 +49,7 @@ The tolerance in meters for the controller in the x & y distance when achieving 
 
 ### Forward Simulation Parameters
 
-`~<name>/sim_time (double, default: 1.0)`   
+`~<name>/sim_time (double, 1.7)`   
 The amount of time to forward-simulate trajectories in seconds
 
 `~<name>/sim_granularity (double, default: 0.025)`  
@@ -57,5 +58,9 @@ The step size, in meters, to take between points on a given trajectory
 `~<name>/vx_samples (integer, default: 3)`  
 The number of samples to use when exploring the x velocity space
 
-`~<name>/vtheta_samples (integer, default: 20)`  
+`~<name>/vtheta_samples (integer, 6)`  
 The number of samples to use when exploring the theta velocity space
+
+### Trajectory Scoring Parameters
+
+### Oscillation Prevention Parameters
