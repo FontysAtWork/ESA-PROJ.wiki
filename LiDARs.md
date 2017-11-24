@@ -1,9 +1,9 @@
 The Light Detection And Ranging (LiDAR) sensors are the main source of localization for the Youbot. There are two LiDARs fitted on the Youbot (one on the front and back). On the Youbot the UBG-04LX-F01 LiDAR sensors from Hokuyo are used. Relative to the center of the Youbot (or baselink in ROS terms) these LiDARs have the following offsets.
 
- Position  Offset X  Offset Y  Offset Z  Offset yaw  Offset pitch  Offset roll  
-|--------|---------|---------|---------|------------|------------|------------|
-  Front    0.338m      0m      -0.025m     0 rad        0 rad        0 rad
-  Back     0.335m      0m      -0.025m     0 rad       3.14 rad     3.14 rad
+| Position | Offset X | Offset Y | Offset Z | Offset yaw | Offset pitch | Offset roll |
+|----------|----------|----------|----------|------------|--------------|-------------|
+|  Front   |  0.338m      0m      -0.025m     0 rad        0 rad        0 rad
+|  Back    |  0.335m      0m      -0.025m     0 rad       3.14 rad     3.14 rad
 
 ROS transform publishers
 In order for the lidar localization to work ROS needs to know the position of the LiDARs in respect to the base_link transform frame. This is done by creating static transform publishers. They are created in the lasers.template file (youbot_hardware directory). 
