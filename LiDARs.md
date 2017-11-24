@@ -8,7 +8,7 @@ The Light Detection And Ranging (LiDAR) sensors are the main source of localizat
 ROS transform publishers
 In order for the lidar localization to work ROS needs to know the position of the LiDARs in respect to the base_link transform frame. This is done by creating static transform publishers. They are created in the lasers.template file (youbot_hardware directory). 
 
-``` yaml
+``` XML
 
     <!-- front laser -->
     <node pkg="tf" type="static_transform_publisher"
