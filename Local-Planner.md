@@ -63,7 +63,7 @@ The number of samples to use when exploring the x velocity space
 The number of samples to use when exploring the theta velocity space
 
 ### Trajectory Scoring Parameters
-***fix en vogel uit waar deze parameters bij horen***
+***fix en vogel uit waar deze parameters bij horen***  
 goal_distance_bias: 0.8  
 path_distance_bias: 0.6 
 heading_lookahead: 0.325 
