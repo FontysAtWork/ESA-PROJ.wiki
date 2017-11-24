@@ -32,6 +32,19 @@ The driver nodes for the LiDARs publish the information on separate ROS topics (
 
 ![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/lidars/laserscan_multi_merger%20lay-out.png)
 
+As shown in the image the /scan_front and /scan_back topics are interpolated into the /scan_multi topic. This node was declared in the lasers.template file (youbot_hardware directory).
+
+``` XML
+<node pkg="ira_laser_tools" name="laserscan_multi_merger" type="laserscan_multi_merger" >
+   <param name="destination_frame" value="/base_link"/>
+   <param name="cloud_destination_topic" value="/merged_cloud"/>
+   <param name="scan_destination_topic" value="/scan_multi"/>
+   <param name="laserscan_topics" value ="/scan_front /scan_back" />
+</node>
+```
+
+Though this seemed to work at first we noticed that over time a non-correctable drift accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the robot gradually lost it's position in the map. After a lot of troubleshooting we discovered that the  
+
 
 
 
