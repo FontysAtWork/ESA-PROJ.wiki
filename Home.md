@@ -14,3 +14,5 @@ In order to set up the launch files with params from another file, execute `src/
 
 Then, run everything with `roslaunch faw <file>.launch`. Note that only relevant launch files are listed as dependencies of those launch files are with the .include extensions.
 
+# Wiki navigation
+<hier komt die sidebar nog 'n keer als we eenmaal alle pagina's hebben en zo>
