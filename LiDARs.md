@@ -1,0 +1,29 @@
+The Light Detection And Ranging (LiDAR) sensors are the main source of localization for the Youbot. There are two LiDARs fitted on the Youbot (one on the front and back). On the Youbot the UBG-04LX-F01 LiDAR sensors from Hokuyo are used. Relative to the center of the Youbot (or baselink in ROS terms) these LiDARs have the following offsets.
+
+ Position  Offset X  Offset Y  Offset Z  Offset yaw  Offset pitch  Offset roll  
+|--------|---------|---------|---------|------------|------------|------------|
+  Front    0.338m      0m      -0.025m     0 rad        0 rad        0 rad
+  Back     0.335m      0m      -0.025m     0 rad       3.14 rad     3.14 rad
+
+ROS transform publishers
+In order for the lidar localization to work ROS needs to know the position of the LiDARs in respect to the base_link transform frame. This is done by creating static transform publishers. They are created in the lasers.template file (youbot_hardware directory). 
+
+    <!-- front laser -->
+    <node pkg="tf" type="static_transform_publisher"
+        name="hokuyo_front_broadcaster"
+        args="0.338 0 -0.025 0 0 0 base_link hokuyo_front_link 100" />
+
+    <!-- back laser -->
+    <node pkg="tf" type="static_transform_publisher"
+        name="hokuyo_back_broadcaster"
+        args="-0.335 0 -0.025 0 3.14 3.14 base_link hokuyo_back_link 100" />
+
+Note that the back laser has a rotation in the roll and pitch angles and not in the yaw (which would be the more logical and obvious choice). This however resulted in strange behaviour (the back LiDAR data was slightly rotated in the yaw direction). It was possible to correct this by adjusting the yaw. But that would give a confusing setting for others. After examining the Youbot examples we noticed they rotated the pitch roll rotation instead.
+
+ROS driver selection
+TODO: Still need to test alternatives to Hokuyo node driver!
+
+
+
+Remapping LiDAR topics
+The driver nodes for the LiDARs publish the information on separate ROS topics (/scan_front and /scan_back). However AMCL only excepts one source for laser scans. This means they need to be combined. We first approached this by using the laserscan_multi_merger node from the ira_laser_tools package. 
