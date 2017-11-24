@@ -16,23 +16,27 @@ The x acceleration limit of the robot in meters/sec^2
 `~<name>/acc_lim_y (double, default: 2.5)`  
 The y acceleration limit of the robot in meters/sec^2
 
-`~<name>/acc_lim_theta (double, default: 3.2)`  
-The rotational acceleration limit of the robot in radians/sec^2
-
 `~<name>/max_vel_x (double, default: 0.5)`  
 The maximum forward velocity allowed for the base in meters/sec
 
 `~<name>/min_vel_x (double, default: 0.1)`  
 The minimum forward velocity allowed for the base in meters/sec. It is useful to specify this to guarantee that velocity commands sent to a mobile base are high enough to allow the base to overcome friction.
 
-`~<name>/max_vel_theta (double, default: 1.0)`  
+`~<name>/escape_vel (double, default: -0.1)`  
+Speed used for driving during escapes in meters/sec. Note that it must be negative in order for the robot to actually reverse. A positive speed will cause the robot to move forward while attempting to escape. New in navigation 1.3.1
+
+`~<name>/holonomic_robot (bool, default: true)`  
+Determines whether velocity commands are generated for a holonomic or non-holonomic robot. For holonomic robots, strafing velocity commands may be issued to the base. For non-holonomic robots, no strafing velocity commands will be issued.
+
+### TrajectoryPlannerROS Parameters
+`~### TrajectoryPlannerROS Parameters<name>/acc_lim_th (double, default: 3.2)`  
+The rotational acceleration limit of the robot in radians/sec^2
+
+`~TrajectoryPlannerROS/max_rotational_vel (double, default: 1.0)`  
 The maximum rotational velocity allowed for the base in radians/sec
 
-`~<name>/min_vel_theta (double, default: -1.0)`  
-The minimum rotational velocity allowed for the base in radians/sec
-
-`~<name>/min_in_place_vel_theta (double, default: 0.4)`  
+`~TrajectoryPlannerROS/min_in_place_rotational_vel (double, default: 0.4)`  
 The minimum rotational velocity allowed for the base while performing in-place rotations in radians/sec
 
-
+### TrajectoryPlannerROS Parameters
 
