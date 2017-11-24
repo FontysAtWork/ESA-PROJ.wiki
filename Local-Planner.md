@@ -7,6 +7,7 @@ We currently use the standard [local planner](http://wiki.ros.org/base_local_pla
 
 ## Parameters
 The following parameters differ from their defaults. 
+***leg uit waarom veranderd is***
 
 ### Robot Configuration Parameters
 
@@ -30,7 +31,7 @@ Determines whether velocity commands are generated for a holonomic or non-holono
 
 ### TrajectoryPlannerROS Parameters
 
-`~### TrajectoryPlannerROS Parameters<name>/acc_lim_th (double, default: 3.2)`  
+`~<name>/acc_lim_th (double, default: 3.2)`  
 The rotational acceleration limit of the robot in radians/sec^2
 
 `~TrajectoryPlannerROS/max_rotational_vel (double, default: 1.0)`  
@@ -62,5 +63,18 @@ The number of samples to use when exploring the x velocity space
 The number of samples to use when exploring the theta velocity space
 
 ### Trajectory Scoring Parameters
+    ***fix en vogel uit waar deze parameter bij horen***
+    goal_distance_bias: 0.8  
+    path_distance_bias: 0.6 
+    heading_lookahead: 0.325 
+
+`~<name>/occdist_scale (double, default: 0.01)`  
+The weighting for how much the controller should attempt to avoid obstacles
+     
+`~<name>/dwa (bool, false)`  
+Whether to use the Dynamic Window Approach (DWA)_ or whether to use Trajectory Rollout (NOTE: In our experience DWA worked as well as Trajectory Rollout and is computationally less expensive. It is possible that robots with extremely poor acceleration limits could gain from running Trajectory Rollout, but we recommend trying DWA first.)
 
 ### Oscillation Prevention Parameters
+
+`~<name>/oscillation_reset_dist (double, 0.01)`  
+How far the robot must travel in meters before oscillation flags are reset
