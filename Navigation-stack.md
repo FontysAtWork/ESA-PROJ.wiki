@@ -1,1 +1,1 @@
-We used the[ROS Navigation Stack](http://wiki.ros.org/navigation) as a guideline on how we made our ROS application.
+We used the [ROS Navigation Stack](http://wiki.ros.org/navigation) as a guideline on how we made our ROS application.
