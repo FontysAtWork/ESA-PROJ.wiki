@@ -8,11 +8,11 @@
     * [[Move Base config|Move-Base-Config]]
     * [[Costmaps|Costmaps]]
     * [[Recovery behaviour|Recovery-Behaviour]]
-  * [[Map Server|Map-Server]]
   * Sensors used:
     * [[LiDARs|LiDARs]]
     * [[IMU|IMU]]
     * [[Odometry|Odometry]]
+  * [[Map Server|Map-Server]]
   * [[Gmapping SLAM|Gmapping-Slam]] (creating the map)
   * [[AMCL|Amcl]]
   * Base controller:
