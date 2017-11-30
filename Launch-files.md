@@ -60,3 +60,11 @@ roslaunch faw nav_only.launch
 ```
 
 Now the robot is ready to navigate the map by receiving [geometry_msgs/PoseStamped](geometry_msgs/PoseStamped) message from another node on the move_base_simple/goal topic.
+
+### GUI laptop
+Before the competition starts each team gets time to create markers on the map. To do this we made a GUI tool. It shows the map, robot position on the map and created markers. It also allows to create and save markers. For more info see the [[ Map marker UI|Map-marker-user-interface ]] description. It can be started with the following command (from the workspace):
+
+``` bash
+source devel/setup.bash &&
+rosrun map_marker map_marker
+```
