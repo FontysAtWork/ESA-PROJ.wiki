@@ -20,4 +20,4 @@
     * [[Youbot-specific part|Basecontroller-Youbot]]
 * [[Map marker user interface|Map-marker-user-interface]]
     * [[How to use the interface|How-to-use-the-interface]]
-    * [[Code explained|Code-explained]]
+    * [[How the application is built|How-the-application-is-built]]
