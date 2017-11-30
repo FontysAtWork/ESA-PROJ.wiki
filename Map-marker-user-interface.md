@@ -29,11 +29,9 @@ sudo apt-get install libyaml-dev
 ```
 
 ### ROS Kinetic
-Qt (tested with 5.9.2)
+Qt (tested with 5.5.1)
 ```bash
-wget https://download.qt.io/official_releases/qt/5.9/5.9.2/qt-opensource-linux-x64-5.9.2.run
-chmod +x qt-opensource-linux-x64-5.9.2.run
-./qt-opensource-linux-x64-5.9.2.run
+sudo apt-get install qtcreator
 ```
 Python (tested with 2.7.12)
 ```bash
