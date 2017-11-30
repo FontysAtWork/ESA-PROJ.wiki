@@ -6,7 +6,7 @@ The application is written in C++ and is divided in several classes. We chose C+
 * C++ allows us to create threads.
 * The project group has experience with C++
 
-## Qt
+## Qt interface
 
 **Todo**
 
@@ -14,7 +14,7 @@ The application is written in C++ and is divided in several classes. We chose C+
 ## ROS node
 The ROS node is the part of the user application that communicates with the robot using the ROS framework. Before you continue reading we recommend to study how ROS works. This information can be found on the [ROS wiki](http://wiki.ros.org/).
 
-To initialize the ROS node we have to connect to the ROS core. This can be done using the [ROS Environment Variables](http://wiki.ros.org/ROS/EnvironmentVariables#Required_ROS_Environment_Variables) or by setting the `master_url` and `host_url` manually. Next we have to start the node using `ros::start();`. Now we can set the node-handlers which allows us to publish and subscribe to certain topics.
+To initialize the ROS node we have to connect to the ROS core. This can be done using the [ROS Environment Variables](http://wiki.ros.org/ROS/EnvironmentVariables#Required_ROS_Environment_Variables) or by setting the `master_url` and `host_url` manually. Next we have to start the node using `ros::start()`. Now we can set the node-handlers which allows us to publish and subscribe to certain topics.
 
 ```c++
 bool QNode::Init() {
@@ -57,6 +57,23 @@ void QNode::MoveRobotToPose(geometry_msgs::Pose pos) {
 ...
 }
 ```
+
+## Yaml 
+**todo**
+
+## Marker
+The `Marker` class is used to store marker data in a simple way. It contains the information we want to store and some methods to retrieve the data. The robot position is stored as a [`geometry_msgs::Pose`](http://docs.ros.org/api/geometry_msgs/html/msg/Pose.html). We also store the name of the marker as a `std::string` and the type of the marker as an enum `MarkerType`.
+
+```c++
+enum MarkerType {
+    Navigation = 0,
+    Workspace = 1,
+    Robot = 2
+};
+```
+
+## Map config
+**todo**
 
 ## CMake
 Because we want to combine Qt and ROS we have to create our own [`CMakeLists.txt`](https://github.com/minhtrietdiep/ESA-PROJ/blob/Gui/src/map_marker/CMakeLists.txt) to compile the code. We use the ROS compiler `catkin_make` and have to link the Qt library to this compiler.
