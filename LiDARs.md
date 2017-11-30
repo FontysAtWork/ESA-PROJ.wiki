@@ -23,8 +23,7 @@ In order for the LiDAR localization to work ROS needs to know the position of th
 Note that the back laser has a rotation in the roll and pitch angles and not in the yaw (which would be the more logical and obvious choice). This however resulted in strange behaviour (the back LiDAR data was slightly rotated in the yaw direction). It was possible to correct this by adjusting the yaw. But that would give a confusing setting for others. After examining the Youbot examples we noticed they rotated the pitch roll rotation instead.
 
 ## ROS driver selection
-TODO: Still need to test alternatives to Hokuyo node driver!
-the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is depricated and only supported up until ROS jade. That's why if the switch to ROS kinetic is made a replacement package will need to be integrated,[urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but his hasn't been tested yet.
+the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is depricated and only supported up until ROS jade. That's why if the switch to ROS kinetic is made a replacement package will need to be integrated, [urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but his hasn't been tested yet.
 
 
 
