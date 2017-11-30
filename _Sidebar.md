@@ -1,4 +1,5 @@
 * [[Repository instructions|Home]]
+  * [[Robot controller setup|Robot-controller-setup]]
   * [[Template files|Template-Files]]
   * [[ Launch files|Launch-files ]]
 * [[Navigation stack|Navigation-stack]]
