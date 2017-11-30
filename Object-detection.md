@@ -35,6 +35,8 @@ sudo apt-get install ros-kinetic-realsense-camera
 ```
 The realsense_camera ROS package is responsible for getting the camera input, which it will publish as `sensor_msgs/PointCloud` messages over multiple topics.
 
+To be continued...
+
 
 
  
