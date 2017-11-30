@@ -8,3 +8,10 @@ source devel/setup.bash &&
 roscd faw/ &&
 rosrun map_server map_saver -f <mapname>
 ```
+
+## Using a map
+When a map is succesfully created it's time to actually use it. for launch instructions see the [[ Navigating a map|Launch-files#navigation-in-a-map]] section. A component of the of the stack is the map_server node. this node loads a map from file and creates the /map topic for others to read map information. The [nav_only.template](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/youbot/faw/templates/nav_only.template) file contains the following line:
+
+``` xml
+<node name="map_server" pkg="map_server" type="map_server" args="${MAP_FILE}" />
+```
