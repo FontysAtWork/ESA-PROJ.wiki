@@ -14,7 +14,7 @@
     * [[IMU|IMU]]
     * [[Odometry|Odometry]]
   * [[Gmapping SLAM|Gmapping-Slam]] (creating the map)
-  * [[AMCL|Amcl]] (navigating the map)
+  * [[AMCL|Amcl]]
   * Base controller:
     * [[Generic part|Basecontroller-Generic]]
     * [[Youbot-specific part|Basecontroller-Youbot]]
