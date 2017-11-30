@@ -4,7 +4,7 @@ The [`src/youbot/faw/config/ps3.config.yaml`](https://github.com/minhtrietdiep/E
 
 ## Controls
 
-The left stick controls the movement, the right stick controls the rotation.
+The left stick controls the movement, with the forward speed in the Y-axis of the stick and the rotation with the X-axis of the stick. The right stick is reserved for controlling the arm, but this might be subject to change.
 
 On the PS4 controller:
 * X moves the robot quickly. __DO NOT__ use this mode while navigating or anything related to accurate movement.
