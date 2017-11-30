@@ -2,7 +2,7 @@
 There is one way to load a map into the gui. This is to load a local image and data file. 
 A second way to get a map into the gui is by using the map_server on ROS. This has not yet been implemented yet. 
 
-All data is gathered from the map_server or map_saver. More on that [[here|map_server]]. 
+All data is gathered from the map_server or map_saver. More on that [[here|Map-Server]]. 
 ### Local image & data
 Creating a local image and data file is done by using the map_saver. This is explained in the map_server page on the wiki. 
 
