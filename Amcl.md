@@ -47,7 +47,7 @@ The `amcl.launch` file contains some parameters related to tuning the odometry p
 
 We added the argument `args="scan:=scan_multi"`, to make AMCL use the merged laser topic.
 
-In particular, we've been tweaking the `odom_alpha` parameters when trying to get the robot to have less. 
+In particular, we've been tweaking the `odom_alpha` parameters when trying to get the robot to have less drift. 
 
 `odom_alpha1` default: 0.2  
 Specifies the expected noise in odometry's rotation estimate from the rotational component of the robot's motion.  
