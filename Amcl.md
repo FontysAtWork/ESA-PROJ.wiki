@@ -45,6 +45,8 @@ The `amcl.launch` file contains some parameters related to tuning the odometry p
 </launch>
 ```
 
+We added the argument `args="scan:=scan_multi"`, to make AMCL use the merged laser topic.
+
 In particular, we've been tweaking the `odom_alpha` parameters when trying to get the robot to have less. 
 
 `odom_alpha1` default: 0.2  
