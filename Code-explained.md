@@ -1,5 +1,10 @@
 ## C++
-a
+The application is written in C++ and is divided in several classes. We chose C++ as programming language for several reasons:
+* C++ has an easy structure which can be splitted in seperate files
+* C++ and ROS are compatible
+* Creating user interfaces is possible in several ways
+* C++ allows us to create threads.
+* The project group has experience with C++
 
 ## Qt
 b
