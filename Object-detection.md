@@ -27,7 +27,7 @@ An alternative for object detection, is PCL (Point Cloud Library). This is a lib
 This library can be installed using the following commands:
 ```bash
 sudo apt-get update 
-sudo apt-get install libpcl-dev
+sudo apt-get install libpcl1-dev
 ```
 Besides PCL, we will keep using the realsense_camera ROS package. This package can be installed using the following command:
 ```bash
