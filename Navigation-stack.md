@@ -1,1 +1,1 @@
-We used the [ROS Navigation Stack](http://wiki.ros.org/navigation) as a guideline on how we made our ROS application. It all revolves around the [[Move base||Move-base]]
+We used the [ROS Navigation Stack](http://wiki.ros.org/navigation) as a guideline on how we made our ROS application. It all revolves around the [[Move base|Move-base]]
