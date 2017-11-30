@@ -47,7 +47,7 @@ The tolerance in radians for the controller in yaw/rotation when achieving its g
 The tolerance in meters for the controller in the x & y distance when achieving a goal
 
 ### Forward Simulation Parameters
-
+We upped the sim_time slightly to give the robot slightly more time when computing trajectories
 `~<name>/sim_time (double, 1.7)`   
 The amount of time to forward-simulate trajectories in seconds
 
@@ -77,8 +77,12 @@ Whether to use the Dynamic Window Approach (DWA)_ or whether to use Trajectory R
 How far the robot must travel in meters before oscillation flags are reset
 
 ## Alternative planners
-
+We've looked at different local planners and what algorithms they use for navigation.
+As of now we've researched several planners but haven't had the time to test their performance.
+ 
 ### DWA local planner
+the [dwa planner](http://wiki.ros.org/dwa_local_planner) is a package that specifically implements a dwa algorithm.
+
 Here are the DWA-specific arguments.
 
 `~<name>/path_distance_bias (double, default: 32.0)`  
