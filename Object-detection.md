@@ -23,11 +23,11 @@ All these packages work on ROS indigo, but the object_recognition_tabletop packa
 # New implementation
 An alternative for object detection, is PCL (Point Cloud Library). This is a library which can be used for point cloud processing. 
 
+## Setup
 This library can be installed using the following commands:
 ```bash
-sudo add-apt-repository ppa:v-launchpad-jochen-sprickerhof-de/pcl
-sudo apt-get update
-sudo apt-get install libpcl-all
+sudo apt-get update 
+sudo apt-get install libpcl-dev
 ```
 Besides PCL, we will keep using the realsense_camera ROS package. This package can be installed using the following command:
 ```bash
