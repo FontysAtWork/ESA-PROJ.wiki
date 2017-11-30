@@ -2,9 +2,8 @@ A big part of the navigation stack is the ROS [move_base](http://wiki.ros.org/mo
 
 The move_base package can be split into multiple components. We explain these components on different wiki pages.
 
-* [[Local planner | Local-Planner ]]
-* [Local planner](https://github.com/minhtrietdiep/ESA-PROJ/wiki/Local-Planner)
-* [Global planner](https://github.com/minhtrietdiep/ESA-PROJ/wiki/Global-Planner)
-* [Move base configuration](https://github.com/minhtrietdiep/ESA-PROJ/wiki/Move-Base-Config)
-* [Costmaps](https://github.com/minhtrietdiep/ESA-PROJ/wiki/Costmaps)
-* [Recovery behaviour](https://github.com/minhtrietdiep/ESA-PROJ/wiki/Recovery-Behaviour)
+* [[Local planner | Local-Planner]]
+* [[Global planner | Global-Planner]]
+* [[Move base configuration | Move-Base-Config]]
+* [[Costmaps | Costmaps]]
+* [[Recovery behaviour | Recovery-Behaviour]]
