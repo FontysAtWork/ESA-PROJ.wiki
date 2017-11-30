@@ -1,1 +1,0 @@
-![=)](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/smile.jpg)
