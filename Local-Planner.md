@@ -1,6 +1,4 @@
 
-***
-# Local planner
 We currently use the standard [local planner](http://wiki.ros.org/base_local_planner) provided in the ROS navigation stack. 
 
 ## Configuration  
