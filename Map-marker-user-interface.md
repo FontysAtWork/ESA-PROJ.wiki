@@ -16,3 +16,34 @@ The main features of the application are:
 ## How to use the application
 [How to use the user interface](How-to-use-the-interface).  
 [How the application is built](How-the-application-is-built).
+
+## Dependencies
+### ROS Indigo
+Qt (tested with xxx)
+```bash
+xxx
+```
+Yaml (tested with x.x.x)
+```bash
+sudo apt-get install libyaml-dev
+```
+
+### ROS Kinetic
+Qt (tested with 5.9.2)
+```bash
+wget https://download.qt.io/official_releases/qt/5.9/5.9.2/qt-opensource-linux-x64-5.9.2.run
+chmod +x qt-opensource-linux-x64-5.9.2.run
+./qt-opensource-linux-x64-5.9.2.run
+```
+Python (tested with 2.7.12)
+```bash
+sudo apt-get install python-dev
+```
+Boost (tested with 1.58.0)
+```bash
+sudo apt-get install libboost-all-dev
+```
+Yaml (tested with 0.1.6)
+```bash
+sudo apt-get install libyaml-dev
+```
