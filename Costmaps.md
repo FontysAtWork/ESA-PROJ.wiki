@@ -1,5 +1,5 @@
-TODO:
-No-go zone/Layers
+## Marking no-go zones
+***TODO: UI interaction description and publish, layer descriptions*** 
 
 ## Global costmap params
 During testing, we noticed the robot having some drift. In an early attempt to counter it, before properly [[merging the LiDAR outputs|Lidars]], we increased the resolution:
