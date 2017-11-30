@@ -7,13 +7,59 @@ The application is written in C++ and is divided in several classes. We chose C+
 * The project group has experience with C++
 
 ## Qt
-b
+
+**Todo**
+
 
 ## ROS node
-c
+The ROS node is the part of the user application that communicates with the robot using the ROS framework. Before you continue reading we recommend to study how ROS works. This information can be found on the [ROS wiki](http://wiki.ros.org/).
+
+To initialize the ROS node we have to connect to the ROS core. This can be done using the [ROS Environment Variables](http://wiki.ros.org/ROS/EnvironmentVariables#Required_ROS_Environment_Variables) or by setting the `master_url` and `host_url` manually. Next we have to start the node using `ros::start();`. Now we can set the node-handlers which allows us to publish and subscribe to certain topics.
+
+```c++
+bool QNode::Init() {
+...
+}
+
+bool QNode::Init(const std::string &master_url, const std::string &host_url) {
+...
+}
+```
+
+This is the main loop containing the ROS features. At the moment this only retrieves the position of the robot. Using a [`tf::TransformListener`](http://docs.ros.org/diamondback/api/tf/html/c++/classtf_1_1TransformListener.html) subscribed to the `/map` and the `/base_link` topics we are able to achieve this.
+
+```c++
+void QNode::run() {
+...
+}
+```
+
+To make it possible to get the robot position the `GetRobotPosition()` can be used. This returns a [`geometry_msgs::Pose`](http://docs.ros.org/api/geometry_msgs/html/msg/Pose.html) message.
+
+```c++
+geometry_msgs::Pose QNode::GetRobotPosition() {
+...
+}
+```
+
+The `Panic` is called when the user pushes the Panic button in the user interface. This will send commands to the robot to stop moving and kills the running processes.
+
+```c++
+void QNode::Panic() {
+...
+}
+```
+
+To move the robot to a selected position on the map we have to send a [`geometry_msgs::PoseStamped`](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html) to the `/move_base_simple/goal` topic. We stored the position in the map as a vector containing [`geometry_msgs::Pose`](http://docs.ros.org/api/geometry_msgs/html/msg/Pose.html) so we have to convert this to a [`geometry_msgs::PoseStamped`](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html).
+
+```c++
+void QNode::MoveRobotToPose(geometry_msgs::Pose pos) {
+...
+}
+```
 
 ## CMake
-Because we want to combine Qt and ROS we have to create our own [CMakeLists.txt](https://github.com/minhtrietdiep/ESA-PROJ/blob/Gui/src/map_marker/CMakeLists.txt) to compile the code. We use the ROS compiler `catkin_make` and have to link the Qt library to this compiler.
+Because we want to combine Qt and ROS we have to create our own [`CMakeLists.txt`](https://github.com/minhtrietdiep/ESA-PROJ/blob/Gui/src/map_marker/CMakeLists.txt) to compile the code. We use the ROS compiler `catkin_make` and have to link the Qt library to this compiler.
 
 **Do not change this unless you fully understand what you are doing!**
 
