@@ -1,6 +1,7 @@
 # Welcome to the ESA-PROJ wiki!
 
 This project will realize the architecture for the RoboCup@Work entry for the Fontys@Work team.
+To use the wiki, check the sidebar.
 
 # Repository instructions
 Check the [[Robot controller setup page|Robot-controller-setup]] to get started with building and dependencies.
@@ -13,6 +14,3 @@ Check the [[Template file page|Template-files]] for information on why we use te
 In order to set up the launch files with params from another file, execute `src/youbot/faw/templates/build_launch.sh`.
 
 Then, run everything with `roslaunch faw <file>.launch`. Note that only relevant launch files are listed as dependencies of those launch files are with the .include extensions.
-
-# Wiki navigation  
-[[Check the sidebar!|_Sidebar]]
