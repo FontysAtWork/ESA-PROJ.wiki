@@ -62,7 +62,7 @@ The number of samples to use when exploring the theta velocity space
 
 ### Trajectory Scoring Parameters
 
-`~<name>/heading_lookahead (double, default: 0.325)`
+`~<name>/heading_lookahead (double, default: 0.325)`  
 How far to look ahead in meters when scoring different in-place-rotation trajectories
 
 `~<name>/occdist_scale (double, default: 0.01)`  
@@ -81,8 +81,8 @@ How far the robot must travel in meters before oscillation flags are reset
 ### DWA local planner
 Here are the DWA-specific arguments.
 
-`~<name>/path_distance_bias (double, default: 32.0)`
+`~<name>/path_distance_bias (double, default: 32.0)`  
 The weighting for how much the controller should stay close to the path it was given
 
-`~<name>/goal_distance_bias (double, default: 24.0)`
+`~<name>/goal_distance_bias (double, default: 24.0)`  
 The weighting for how much the controller should attempt to reach its local goal, also controls speed
