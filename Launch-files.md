@@ -1,5 +1,3 @@
-TODO: add instructions for different launch files used in project.
-
 ## Pre-launch setup
 Before we can use the launch files we need to prepare our environment (once) and build the packages using catkin_make. For more information view the [[ Robot controller setup|Robot-controller-setup ]] page. Also we need to source the setup bash file using the following command (from the workspace):
 
@@ -12,6 +10,8 @@ Also make sure the launchfiles are generated from the [[ template files|Template
 ``` bash
 /src/youbot/faw/templates/build_launch.sh
 ```
+
+
 
 **Note:** When using multiple systems we need to execute some extra commands so they are able to communicate with each other:
 
@@ -26,7 +26,21 @@ The first line publishes your own ip address to ROS. this is needed because we d
 When creating a map we start the navigation stack in mapping mode using the following command:
 
 ``` bash
-roslaunch faw
+roslaunch faw map_create.launch
+```
+
+This launches the navigation stack with [[ gmapping_slam|Gmapping-Slam ]] and enables the user to manually drive around the robot using a [[ joypad|Joystick-teleop ]]. It is recommended to launch rviz using the command below (in a new terminal from the workspace). Please note that you need to source the setup bash file before running rviz. Otherwise the robot model is not correctly loaded. In rviz add the map and robotmodel to view the mapping progress clearly.
+
+``` bash
+rosrun rviz rviz
+```
+
+When the map looks good in rviz it's time to save it. To do so use the following commands (from the workspace):
+
+``` bash
+source devel/setup.bash &&
+roscd faw/ &&
+rosrun map_server map_saver -f <mapname>
 ```
 
 ### Robot
