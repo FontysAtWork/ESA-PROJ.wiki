@@ -8,6 +8,8 @@ Check the [[Robot controller setup page|Robot-controller-setup]] to get started 
 
 The repository itself is the catkin workspace, so you can work right in the cloned folder. Be sure to clone with the `--recursive` option and to `git submodule init && git submodule update` to get the dependencies.
 
+When the system is setup is done check the [[ Launch files page|Launch-files ]] for launch instructions for the robot platform.
+
 ## Template files  
 Check the [[Template file page|Template-files]] for information on why we use template files to create launch files and how they are structured.
 
