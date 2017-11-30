@@ -32,6 +32,7 @@ roslaunch faw map_create.launch
 This launches the navigation stack with [[ gmapping_slam|Gmapping-Slam ]] and enables the user to manually drive around the robot using a [[ joypad|Joystick-teleop ]]. It is recommended to launch rviz using the command below (in a new terminal from the workspace). Please note that you need to source the setup bash file before running rviz. Otherwise the robot model is not correctly loaded. In rviz add the map and robotmodel to view the mapping progress clearly.
 
 ``` bash
+source devel/setup.bash &&
 rosrun rviz rviz
 ```
 
