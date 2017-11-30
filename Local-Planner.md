@@ -61,10 +61,9 @@ The number of samples to use when exploring the x velocity space
 The number of samples to use when exploring the theta velocity space
 
 ### Trajectory Scoring Parameters
-***fix en vogel uit waar deze parameters bij horen***  
-goal_distance_bias: 0.8  
-path_distance_bias: 0.6 
-heading_lookahead: 0.325 
+
+`~<name>/heading_lookahead (double, default: 0.325)`
+How far to look ahead in meters when scoring different in-place-rotation trajectories
 
 `~<name>/occdist_scale (double, default: 0.01)`  
 The weighting for how much the controller should attempt to avoid obstacles
@@ -76,3 +75,14 @@ Whether to use the Dynamic Window Approach (DWA)_ or whether to use Trajectory R
 
 `~<name>/oscillation_reset_dist (double, 0.01)`  
 How far the robot must travel in meters before oscillation flags are reset
+
+## Alternative planners
+
+### DWA local planner
+Here are the DWA-specific arguments.
+
+`~<name>/path_distance_bias (double, default: 32.0)`
+The weighting for how much the controller should stay close to the path it was given
+
+`~<name>/goal_distance_bias (double, default: 24.0)`
+The weighting for how much the controller should attempt to reach its local goal, also controls speed
