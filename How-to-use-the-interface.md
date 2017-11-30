@@ -67,11 +67,14 @@ The "Move marker down" button moves the currently selected marker down in the sh
 
 The "Load markers from file" button opens up a browsing window. This lets you select a .yaml file which it then loads. It will parse this file and add any markers that it finds into the marker list. 
 
-The "Write markers to file" button opens up a browsing window. Here you can select a file to write the markers into or create a new file to write the markers into. After selecting a file it writes all of the markers in the list to the file. 
+The "Write markers to file" button opens up a browsing window. Here you can select a file to write the markers into or create a new file to write the markers into. After selecting a file it writes all of the markers in the list to the file. This will clear the whole file and no data will be left. 
 
 ## Creating no-go zones
 **This has not been implemented yet**
+
 ## Porting information to the robot
+
+The information that the robot needs that is provided by the map_marker is only the markers that it creates. These markers are made by hand and can only be written to a file to export it from the application. After exporting this data to a file this file can be moved to the robot and an application will read the data there. 
 
 ## Connecting to ROS core
 Currently the only way to connect to a ROS core is to use one locally. This has to have been started before starting the gui, otherwise it won't pick up. The gui does work without being connected to the ROS core, but none of the ROS features will work. 
