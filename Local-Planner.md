@@ -7,7 +7,7 @@ We currently use the standard [local planner](http://wiki.ros.org/base_local_pla
 The following parameters differ from their defaults.  
 
 ### Robot Configuration Parameters
-We changed acceleration and velocity limits because the KUKA robot draws an overcurrent when these were set to the defaults so we lowered these in an attempt to reduced this. If you're using a different robot you could try to change these, however be mindfull of the fact that these can't be to high because then the robot will be moving to fast to get accurate sensor data.  
+We changed acceleration and velocity limits because the KUKA robot draws an overcurrent when these were set to the defaults so we lowered these in an attempt to reduced this. If you're using a different robot you could try to change these, however be mindfull of the fact that these can't be to high because then the robot could be accelerating too fast to get accurate sensor data.  
 
 `~<name>/acc_lim_x (double, 0.5)`  
 The x acceleration limit of the robot in meters/sec^2
