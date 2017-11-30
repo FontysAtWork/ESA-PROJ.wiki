@@ -61,6 +61,6 @@ Specifies the expected noise in odometry's translation estimate from the transla
 Specifies the expected noise in odometry's translation estimate from the rotational component of the robot's motion.
 
 `odom_alpha5` default: 0.2  
-Translation-related noise parameter (only used if model is "omni").
+Translation-related noise parameter (only used if model is "omni").  
 Our findings: We increased this to 0.5, but found that the accuracy didn't change.
 
