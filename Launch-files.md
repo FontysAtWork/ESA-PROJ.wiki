@@ -52,5 +52,11 @@ It is also possible to run rviz from the external laptop. The commands for runni
 ## Navigation in a map
 
 ### Robot
+When a map is created we can start the robot in navigation mode. Please note that before you start the navigation stack that the robot is in the same position as when you started creating the map. Otherwise the robot is incorrectly placed in the map. This because the original position is static. Now we can start the navigation stack in navigation mode (from the workspace):
+
+``` bash
+source devel/setup.bash &&
+roslaunch faw nav_only.launch
+```
 
 ### GUI laptop
