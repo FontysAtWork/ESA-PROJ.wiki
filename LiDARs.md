@@ -24,6 +24,7 @@ Note that the back laser has a rotation in the roll and pitch angles and not in 
 
 ## ROS driver selection
 TODO: Still need to test alternatives to Hokuyo node driver!
+the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is depricated and only supported up until ROS jade. That's why if the switch to ROS kinetic is made a replacement package will need to be integrated,[urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but his hasn't been tested yet.
 
 
 
