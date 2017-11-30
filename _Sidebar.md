@@ -17,6 +17,7 @@
   * [[Map Server|Map-Server]]
   * [[Gmapping SLAM (creating the map)|Gmapping-Slam]]
   * [[AMCL|Amcl]]
+  * [[Joystick teleop|Joystick-teleop]]
   * [[Base controller|Base-controller]]
     * [[Generic part|Basecontroller-Generic]]
     * [[Youbot-specific part|Basecontroller-Youbot]]
