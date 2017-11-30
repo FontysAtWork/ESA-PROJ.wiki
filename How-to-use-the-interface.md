@@ -17,6 +17,16 @@ The second button is "Load map pgm". This button is used to load in the pgm file
 ### Connecting to map_server
 **This has not been implemented yet**
 
+## Using the map
+
+After you've loaded in a map it fills the left side of the gui. There is a clickable overlay on the map and when clicked it calls a function to put the coordinates of the click in the marker section on the right. 
+
+When you add a marker to the list, the marker will show up in the desired spot. This is in orange for the navigation markers and in green for the workspace markers. The robot itself is shown in a blue color. The current position of the robot has a box around it to show the size of the robot and the angle that the robot is positioned in. When a marker is selected in the view on the left the marker associated with it turns red. It will also create a box around the marker that shows the size and the angle of the marker. 
+
+![Set robot size](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Set-robot-size.png)
+
+The size of the robot can be edited on the right side with the "Set robot size" section. Here you can alter the width and the length of the robot to be shown on the image. 
+
 ## Creating markers
 
 ![Whole marker section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers.png)
