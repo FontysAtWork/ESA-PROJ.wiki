@@ -1,6 +1,6 @@
 # Welcome to the ESA-PROJ wiki!
 
-This project will realize the architecture for the RoboCup@Work entry for the Fontys@Work team.
+This project is about making an architecture for the RoboCup@Work entry for the Fontys@Work team.
 To use the wiki, check the sidebar.
 
 # Repository instructions
