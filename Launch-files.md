@@ -59,4 +59,4 @@ source devel/setup.bash &&
 roslaunch faw nav_only.launch
 ```
 
-### GUI laptop
+Now the robot is ready to navigate the map by receiving [geometry_msgs/PoseStamped](geometry_msgs/PoseStamped) message from another node on the move_base_simple/goal topic.
