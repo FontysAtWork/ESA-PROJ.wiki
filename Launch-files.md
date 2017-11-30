@@ -7,7 +7,17 @@ Before we can use the launch files we need to prepare our environment (once) and
 source devel/setup.bash
 ```
 
+When using multiple systems we need to execute some extra commands so they are able to communicate with each other:
+
+``` bash
+export ROS_IP=<local ip>
+export ROS_MASTER_URI=http://<master_ip>:11311/
+```
+
+The first line publishes your own ip address to ROS. this is needed because we don't have hostnames (or DNS) setup. Otherwise the master cannot find us. The second line sets the URL of the ROS master. This master is located on the laptop running the navigation stack on the robot.
+
 ## Creating a map
+When creating a map we start 
 
 ### Robot
 
