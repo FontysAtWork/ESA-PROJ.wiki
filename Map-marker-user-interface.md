@@ -19,11 +19,11 @@ The main features of the application are:
 
 ## Dependencies
 ### ROS Indigo
-Qt (tested with xxx)
+Qt (tested with 4.8.6)
 ```bash
-xxx
+sudo apt-get install qtcreator
 ```
-Yaml (tested with x.x.x)
+Yaml (tested with 0.1.4)
 ```bash
 sudo apt-get install libyaml-dev
 ```
