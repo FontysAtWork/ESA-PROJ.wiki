@@ -6,7 +6,7 @@ All data is gathered from the map_server or map_saver. More on that [[here|map_s
 ### Local image & data
 Creating a local image and data file is done by using the map_saver. This is explained in the map_server page on the wiki. 
 
-<Add image>
+![Load map file](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Load-map-file.png)
 
 Loading in a local image is done via the "Load map file:" section in the gui. There are two buttons and two checkmarks next to the buttons. You need to load an image file and a yaml file before you can use the gui. The checkmarks signal whether or not the files have been loaded.
 
@@ -18,9 +18,14 @@ The second button is "Load map pgm". This button is used to load in the pgm file
 **This has not been implemented yet**
 
 ## Creating markers
+
+![Whole marker section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers.png)
+
 Markers are used by the robot to find certain specific points within the map. The markers consist of five attribute. A name, a type, X position on the map, Y position on the map and an angle. Creating a marker is done in the "Markers" section of the gui. 
 
 At the top of the "Markers" section is the place to create new Markers. At the left of the top section is the choice of marker type. There are two types available, navigation and workspace. Which of the two is selected affects which prefix is added to the marker name.
+
+![Markers top section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers-top.png)
 
 At the right of the top section is where the data of the markers are shown. When a new marker is selected these will reflect the data of the selected marker. The text in the four boxes is editable and can be configured for the markers of choice.
 
@@ -32,7 +37,11 @@ The "Update marker" button is for updating the currently selected marker. Any ch
 
 The "Add custom marker" button is to add a marker that is completely custom. It gathers all the data from the fields in the top section and use this to create a new marker. 
 
+![Marker middle section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers-middle.png)
+
 In the middle of the "Markers" section is where you can view the list of the current markers. When selecting a new marker the details of the marker are shown in the top section. The marker is also selected in the image and it shows a box around the marker. This box is angled at the angle set within the marker. 
+
+![Marker bottom section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers-bottom.png)
 
 In the bottom section of the "Markers" section there are 7 buttons. These buttons are all related to doing something with the list of markers in the middle section.
 
