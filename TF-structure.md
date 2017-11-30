@@ -13,3 +13,12 @@ The next frame can be quite confusing because you already have a base_footprint.
 
 ## Base_link to caster_links and wheel_links
 One important link is from base_link to the wheels. It is published by the state publisher. For each of the four wheels there is a caster and wheel link. This because the wheels axel is off centre in relation to the motor and gearbox. Though it is directly below the motor axel it still has a neutral caster. The position of the wheels is of course necessary to calculate the wheel efforts to get to a goal.
+
+## Base_link to hokuyo_front_link and hokuyo_back_link
+These links define the positions of the LiDARs based on the base_link. They are used by AMCL to map the readings of the LiDARs into map space.
+
+## Base_link to base_laser_front_link and base_laser_back_link
+These links are published by the state_publisher and are unused in the navigation stack. They need to be removed in the future.
+
+## Base_link to plate_link
+On the back of the robot a aluminium is mounted to place objects on. The offset is published by the state_publisher. It can be used (for example) by the arm to place things.
