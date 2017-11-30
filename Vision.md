@@ -22,7 +22,9 @@ sudo apt-get update
 sudo apt-get install libpcl-all
 ```
 Besides PCL, we will keep using the realsense_camera ROS package. This package can be installed using the following command:
-`sudo apt-get install ros-kinetic-realsense-camera`
+```bash
+sudo apt-get install ros-kinetic-realsense-camera
+```
 The realsense_camera ROS package is responsible for getting the camera input, which it will publish as `sensor_msgs/PointCloud` messages over multiple topics.
 
 
