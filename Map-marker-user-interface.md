@@ -14,5 +14,5 @@ The main features of the application are:
 * Markers will be stored in the ROSPARAM
 
 ## How to use the application
-[How to use the user interface](How-to-use-the-interface).
+[How to use the user interface](How-to-use-the-interface).  
 [How the application is built](How-the-application-is-built).
