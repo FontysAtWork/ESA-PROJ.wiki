@@ -15,3 +15,5 @@ When a map is succesfully created it's time to actually use it. for launch instr
 ``` xml
 <node name="map_server" pkg="map_server" type="map_server" args="${MAP_FILE}" />
 ```
+
+This line starts the map_server in server mode with the mapfile in the args attribute. For more information about this wildcard see [[ Template files|Template-files ]].
