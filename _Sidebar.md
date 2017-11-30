@@ -16,7 +16,7 @@
   * [[Map Server|Map-Server]]
   * [[Gmapping SLAM (creating the map)|Gmapping-Slam]]
   * [[AMCL|Amcl]]
-  * [Base controller|Base-controller]
+  * [[Base controller|Base-controller]]
     * [[Generic part|Basecontroller-Generic]]
     * [[Youbot-specific part|Basecontroller-Youbot]]
 * [[Map marker user interface|Map-marker-user-interface]]
