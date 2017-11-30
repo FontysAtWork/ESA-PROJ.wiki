@@ -1,3 +1,5 @@
+* [[Repository instructions|Home]]
+  * [[Template files|Template-Files]]
 * Navigation stack
   * [[TF structure|TF-structure]]
   * [[Move base|Move-Base]]:
