@@ -23,6 +23,8 @@ export ROS_MASTER_URI=http://<master_ip>:11311/
 The first line publishes your own ip address to ROS. this is needed because we don't have hostnames (or DNS) setup. Otherwise the master cannot find us. The second line sets the URL of the ROS master. This master is located on the laptop running the navigation stack on the robot.
 
 ## Creating a map
+
+### Robot
 When creating a map we start the navigation stack in mapping mode using the following command:
 
 ``` bash
@@ -44,9 +46,8 @@ roscd faw/ &&
 rosrun map_server map_saver -f <mapname>
 ```
 
-### Robot
-
 ### GUI laptop
+It is also possible to run rviz from the external laptop. The commands for running are the same as described above. So I will not repeat myself. 
 
 ## Navigation in a map
 
