@@ -12,4 +12,4 @@ This frame is published by the robot driver and contains odometry information. T
 The next frame can be quite confusing because you already have a base_footprint. More so when you realize they have the same coordinates. This was a decision made by the developers of the Youbot. When looking at the sources the base_footprint has a different mesh and inertia than the base_link. The base_footprint is used by the KUKA arm and the base_link is used by our navigation stack. For now we left it in there. We may remove it in a later stadium.
 
 ## Base_link to caster_links and wheel_links
-One important link is from base_link to the wheels. 
+One important link is from base_link to the wheels. It is published by the state publisher. For each of the four wheels there is a caster and wheel link. This because the wheels axel is off centre in relation to the motor and gearbox. Though it is directly below the motor axel it still has a neutral caster. The position of the wheels is of course necessary to calculate the wheel efforts to get to a goal.
