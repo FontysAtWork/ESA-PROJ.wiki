@@ -2,6 +2,7 @@
   * [[Robot controller setup|Robot-controller-setup]]
   * [[Template files|Template-Files]]
   * [[ Launch files|Launch-files ]]
+* [[Youbot hardware setup|youbot-hardware-setup]]
 * [[Navigation stack|Navigation-stack]]
   * [[TF structure|TF-structure]]
   * [[Move base|Move-Base]]
