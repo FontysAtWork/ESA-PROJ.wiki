@@ -3,18 +3,18 @@
 The current repository version uses ROS indigo (Ubuntu 14.04). This is still used because of dependencies which are not yet available for Kinetic.
 
 ## Workspace
-After cloning the repo go into the catkin workspace. Run rosdep to install dependencies:
+After cloning the repo go into the catkin workspace. Run `rosdep` to install dependencies:
 
 ```bash
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-Unfortunately rosdep does not recognize all dependencies for some reason. Use the following command to install them:
+Unfortunately `rosdep` does not recognize all dependencies for some reason. Use the following command to install them:
 
 ```bash
 sudo apt install ros-indigo-teleop-twist-keyboard ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon ros-indigo-map-server ros-indigo-laser-scan-matcher ros-indigo-teleop-twist-joy
 ```
-Now build the project with catkin_make.
+Now build the project with `catkin_make`.
 
 ```bash
 catkin_make && source devel/setup.bash
