@@ -14,7 +14,7 @@ Unfortunately `rosdep` does not recognize all dependencies for some reason. Use 
 ```bash
 sudo apt install ros-indigo-teleop-twist-keyboard ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon ros-indigo-map-server ros-indigo-laser-scan-matcher ros-indigo-teleop-twist-joy gksu
 ```
-Now build the project with `catkin_make`.
+Now build the project with `catkin_make`. Note: It is possible that the catkin_make process gives an error. In that case try to re-run catkin_make. 
 
 ```bash
 catkin_make && source devel/setup.bash
