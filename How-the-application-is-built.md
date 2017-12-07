@@ -34,7 +34,7 @@ void QNode::run() {
 }
 ```
 
-To make it possible to get the robot position the `GetRobotPosition()` can be used. This returns a [`geometry_msgs::Pose`](http://docs.ros.org/api/geometry_msgs/html/msg/Pose.html) message.
+To make it possible to get the robot position the `GetRobotPosition()` function can be used. This returns a [`geometry_msgs::Pose`](http://docs.ros.org/api/geometry_msgs/html/msg/Pose.html) message.
 
 ```c++
 geometry_msgs::Pose QNode::GetRobotPosition() {
@@ -42,7 +42,7 @@ geometry_msgs::Pose QNode::GetRobotPosition() {
 }
 ```
 
-The `Panic` is called when the user pushes the Panic button in the user interface. This will send commands to the robot to stop moving and kills the running processes.
+The `Panic()` function is called when the user pushes the Panic button in the user interface. This will send commands to the robot to stop moving and kills the running processes.
 
 ```c++
 void QNode::Panic() {
@@ -102,7 +102,7 @@ We have to initialize the ROS components, this can be done using the `catkin_pac
 catkin_package()
 ```
 
-In ROS Indigo we can use the component `qt_build` which is enables us to use the `rosbuild_prepare_qt4` macro. This will initialize the Qt instances. Next we can use the `QT4_ADD_RESOURCES`, `QT4_WRAP_UI` and `QT4_WRAP_CPP` macros which compiles the Qt specific files.
+In ROS Indigo we can use the component `qt_build` which enables us to use the `rosbuild_prepare_qt4` macro. This will initialize the Qt instances. Next we can use the `QT4_ADD_RESOURCES`, `QT4_WRAP_UI` and `QT4_WRAP_CPP` macros which compiles the Qt specific files.
 
 ```cmake
 rosbuild_prepare_qt4(QtCore QtGui)
@@ -120,7 +120,7 @@ install(TARGETS map_marker RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 ```
 
 ### ROS Kinetic
-In ROS Kinetic we have a different structure to compile the application. We don't have the `rosbuild_prepare_qt4` macro in this version so we have to do some things manually. First we have to set`CMAKE_INCLUDE_CURRENT_DIR` to on, this will include each folder which is accessed by the compiler to the includes. This is necessary to find the generated header files which are created when making the Qt forms.
+In ROS Kinetic we have a different structure to compile the application. We don't have the `rosbuild_prepare_qt4` macro in this version so we have to do some things manually. First we have to set`CMAKE_INCLUDE_CURRENT_DIR` to `ON`, this will include each folder which is accessed by the compiler to the includes. This is necessary to find the generated header files which are created when making the Qt forms.
 
 ```cmake
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -158,7 +158,7 @@ qt5_wrap_ui(QT_FORMS_HPP ${QT_FORMS})
 qt5_wrap_cpp(QT_MOC_HPP ${QT_MOC})
 ```
 
-Now we compiled all the ROS and Qt specific files we can create and install an executable using the standard CMake method. We add each library individually to have a nice overview.
+Now we've compiled all the ROS and Qt specific files we can create and install an executable using the standard CMake method. We've added each library individually to have a nice overview.
 
 ```cmake
 add_executable(map_marker ${QT_SOURCES} ${QT_RESOURCES_CPP} ${QT_FORMS_HPP} ${QT_MOC_HPP})
