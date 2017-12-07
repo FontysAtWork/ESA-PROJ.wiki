@@ -1,7 +1,6 @@
 ## Goal of the application
-At the RoboCup@Work competition, before the actual tasks start, the teams get an hour to map the arena for the robot and prepare the robot. The guidelines state that the robot needs to know these points and no human can interfere after the robot has started working automatically. There is a computer attached to the robot on which most software runs. 
-
-The RoboCup@Work guidelines also state that each team has a period of an hour before their turn to map the arena and set up the interesting points. In order to create the list of interesting points we have to create a way for the user to mark them on the created map. 
+The RoboCup@Work guidelines states that each team has a period of an hour to map the arena and set up points of interest(for example: pickup and dropoff points). In order to create a list of points we have to create a way for the user to mark them on the created map.
+The guidelines state that the robot needs to know these points and no human can interfere after the robot has started working automatically. There is a computer attached to the robot on which most software runs.
 
 ## Application features
 The main features of the application are:
