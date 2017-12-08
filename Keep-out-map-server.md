@@ -12,17 +12,17 @@ ROS however doesn't have a node with this implementation. For this reason we cre
 
 ## Subscribed topics
 
-~\<name\>/clear ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
-    Clear all pixels of the map (set their value to -1).
+~\<name\>/clear ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html)) <br />
+Clear all pixels of the map (set their value to -1).
 
-~\<name\>/drawline (keepout_map_server/Line)
-    Draw a line on the map.
+~\<name\>/drawline (keepout_map_server/Line) <br />
+Draw a line on the map.
 
-~\<name\>/drawsquare (keepout_map_server/Square)
-    Draw as square on the map.
+~\<name\>/drawsquare (keepout_map_server/Square) <br />
+Draw as square on the map.
 
 ## Published topics
 
-~\<name\>/map (nav_msgs/OccupancyGrid)
-    The map containing the keep-out zones.
+~\<name\>/map (nav_msgs/OccupancyGrid) <br />
+The map containing the keep-out zones.
 
