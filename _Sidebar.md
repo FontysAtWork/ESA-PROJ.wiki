@@ -26,3 +26,5 @@
     * [[How to use the interface|How-to-use-the-interface]]
     * [[How the application is built|How-the-application-is-built]]
 * [[Object detection|Object detection]]
+* [[Custom nodes|custom-nodes]]
+    * [[Keep-out map server|keppout-map-server]]
