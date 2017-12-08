@@ -39,3 +39,39 @@ Resolution of the map in meters per pixel.
 
 `~publish_interval` (default: 1) <br />
 Publish interval of the map in seconds.
+
+## Messages
+
+### keepout_map_server/Line
+
+`x1` <br />
+X coordinate of the first point on the map.
+
+`y1` <br />
+Y coordinate of the first point on the map.
+
+`x2` <br />
+X coordinate of the second point on the map.
+
+`y2` <br />
+Y coordinate of the second point on the map.
+
+`gradient` <br />
+Gradient of the line (-1: empty space, 0: passable map area, 100: obstacle)
+
+### keepout_map_server/Line
+
+`x` <br />
+X coordinate of the square top-left on the map.
+
+`y` <br />
+Y coordinate of the square top-left on the map.
+
+`Width` <br />
+Width of the square.
+
+`Height` <br />
+Height of the square
+
+`gradient` <br />
+Gradient of the square(-1: empty space, 0: passable map area, 100: obstacle)
