@@ -8,7 +8,7 @@ ROS offers three different types of costmap: [static](http://wiki.ros.org/costma
 
 ![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/keepout_map_server/keepout_flow.png)
 
-ROS however doesn't have a node with this implementation. For this reason we create our own node (keepout_map_server).
+ROS however doesn't have a node with this implementation. For this reason we create our own node (keepout_map_server). This node supports drawing lines and squares on a map. It then publishes the map at a preset interval. 
 
 ## Subscribed topics
 
