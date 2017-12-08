@@ -27,4 +27,4 @@
     * [[How the application is built|How-the-application-is-built]]
 * [[Object detection|Object detection]]
 * [[Custom nodes|custom-nodes]]
-    * [[Keep-out map server|keepout-map-server]]
+    * [[Keep-out map server|Keep-out-map-server]]
