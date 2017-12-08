@@ -28,14 +28,14 @@ The map containing the keep-out zones.
 
 ## Parameters
 
-`~map_width` (default: 1000)
+`~map_width` (default: 1000) <br />
 Width of the map in pixels.
 
-`~map_height` (default: 1000)
+`~map_height` (default: 1000) <br />
 Height of the map in pixels.
 
-`~map_resolution` (default: 0.01)
+`~map_resolution` (default: 0.01) <br />
 Resolution of the map in meters per pixel.
 
-`~publish_interval` (default: 1)
+`~publish_interval` (default: 1) <br />
 Publish interval of the map in seconds.
