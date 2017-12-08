@@ -37,6 +37,8 @@ The realsense_camera ROS package is responsible for getting the camera input, wh
 
 To be continued...
 
+sudo apt-get install realsense-uvcvideo
+
 
 
  
