@@ -6,6 +6,6 @@ We want to enter (draw) keep-out zones from the [[ GUI|Map-marker-user-interface
 
 ROS offers three different types of costmap: [static](http://wiki.ros.org/costmap_2d/hydro/staticmap), [obstacles](http://wiki.ros.org/costmap_2d/hydro/obstacles) and [inflation](http://wiki.ros.org/costmap_2d/hydro/inflation). From these the static costmap is the most suitable because it accepts a map as it's input source. We already know how to work with maps (both in the GUI and navigation stack) and a map is essentially (in c++) an array of pixels. This would give the following structure:
 
-[-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/keepout_map_server/keepout_flow.png)
+![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/keepout_map_server/keepout_flow.png)
 
 d
