@@ -4,8 +4,17 @@ One requirement is that we can "tell" the robot what areas it cannot go into. Th
 
 We want to enter (draw) keep-out zones from the [[ GUI|Map-marker-user-interface]]. These should then be dynamically added to the costmap of the robot. Because the GUI uses pixel coordinates it would be nice to create an interface which accepts "drawing" pixel based. 
 
-ROS offers three different types of costmap: [static](http://wiki.ros.org/costmap_2d/hydro/staticmap), [obstacles](http://wiki.ros.org/costmap_2d/hydro/obstacles) and [inflation](http://wiki.ros.org/costmap_2d/hydro/inflation). From these the static costmap is the most suitable because it accepts a map as it's input source. We already know how to work with maps (both in the GUI and navigation stack) and a map is essentially (in c++) an array of pixels. This would give the following structure:
+ROS offers three different types of costmap: [static](http://wiki.ros.org/costmap_2d/hydro/staticmap), [obstacles](http://wiki.ros.org/costmap_2d/hydro/obstacles) and [inflation](http://wiki.ros.org/costmap_2d/hydro/inflation). From these the static costmap is the most suitable because it accepts a map as it's input source. We already know how to work with maps (both in the GUI and navigation stack) and a map is in essence (in c++) an array of pixels. This would give the following structure:
 
 ![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/keepout_map_server/keepout_flow.png)
 
-d
+ROS however doesn't have a node with this implementation. For this reason we create our own node (keepout_map_server).
+
+## Subscribed topics
+
+~\<name\>/clear ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html))
+    Clear all pixels of the map (set their value to -1).
+
+~\<name\>/drawline (keepout_map_server/Line)
+    Draw a line on the map
+
