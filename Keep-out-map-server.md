@@ -16,5 +16,13 @@ ROS however doesn't have a node with this implementation. For this reason we cre
     Clear all pixels of the map (set their value to -1).
 
 ~\<name\>/drawline (keepout_map_server/Line)
-    Draw a line on the map
+    Draw a line on the map.
+
+~\<name\>/drawsquare (keepout_map_server/Square)
+    Draw as square on the map.
+
+## Published topics
+
+~\<name\>/map (nav_msgs/OccupancyGrid)
+    The map containing the keep-out zones.
 
