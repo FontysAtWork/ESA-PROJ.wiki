@@ -11,9 +11,17 @@ rosdep install --from-paths src --ignore-src -r -y
 
 Unfortunately `rosdep` does not recognize all dependencies for some reason. Use the following command to install them:
 
+If you use ROS Indigo (Ubuntu 14.04 LTS)
 ```bash
-sudo apt install ros-indigo-teleop-twist-keyboard ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon ros-indigo-map-server ros-indigo-laser-scan-matcher ros-indigo-teleop-twist-joy gksu
+sudo apt install ros-indigo-teleop-twist-keyboard ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon ros-indigo-map-server ros-indigo-laser-scan-matcher ros-indigo-teleop-twist-joy gksu ros-indigo-realsense-camera ros-indigo-octomap* 
 ```
+
+If you use ROS Kinetic (Ubuntu 16.04 LTS)
+```bash
+sudo apt install ros-kinetic-teleop-twist-keyboard ros-kinetic-map-server ros-kinetic-convex-decomposition ros-kinetic-ivcon ros-kinetic-map-server ros-kinetic-laser-scan-matcher ros-kinetic-teleop-twist-joy gksu
+ ros-kinetic-realsense-camera ros-kinetic-octomap* 
+```
+
 Now build the project with `catkin_make`. Note: It is possible that the catkin_make process gives an error. In that case try to re-run catkin_make. 
 
 ```bash
