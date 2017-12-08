@@ -1,0 +1,1 @@
+Our strategy is to use as many ROS standard nodes as possible (for portability and existing community). However for some problems we need to write custom nodes. This chapter describes the different custom nodes written.  
