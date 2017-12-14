@@ -22,6 +22,8 @@ sudo apt install ros-kinetic-teleop-twist-keyboard ros-kinetic-map-server ros-ki
  ros-kinetic-realsense-camera ros-kinetic-octomap* 
 ```
 
+To get the refbox to compile you need to run the commands (at least step 1 and 2) from [this page.](https://github.com/industrial-robotics/atwork_central_factory_hub)
+
 Now build the project with `catkin_make`. Note: It is possible that the catkin_make process gives an error. In that case try to re-run catkin_make. 
 
 ```bash
