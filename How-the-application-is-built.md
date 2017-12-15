@@ -60,9 +60,24 @@ void QNode::MoveRobotToPose(geometry_msgs::Pose pos) {
 
 ## Yaml 
 ### Write
-**todo**
+
+Within the gui there are two things that you're able to write to yaml files, these are the markers and the lines. This is done in a separate class called YamlWriter. This class has 4 functions in it, two for each of the type of data to save. Both the lines and yaml are written to the files in a same manner and only the actual data differs. 
+
+The main function called from the outside with the list opens the file. After opening the file it iterates through the list and adds the first line to the yaml file. This first line contains the type of data that it is, for marker adding the type of marker it is. After initializing the data it calls the function to create the text for a single marker or line. In this function it adds all of the data that is written to the file in a single string, all data separated by new lines. The function returns this text and it writes this text after the initial line. After going through all of the items in the list it closes the file. 
+
 ### Read
-**todo**
+
+For reading the yaml file the program uses libyaml. This is a yaml parser written for c but it can be used within c++. This was chosen because it is easy to use and the main library for parsing in c++, libyaml-cpp wasn't compiling and certain parts weren't working at all. 
+
+Loading a yaml into the program happens with the yaml parser. This separates all of the data into KeyDataPairs. This is a struct created for containing Keys and the data associated with these keys. A key is the name of the data while the data part is the actual data. 
+
+After initializing the parser it scans the parser for any tokens that it finds. These tokens are the basis of the yaml build up. The programs scans the parser for tokens of the key type. After it finds a key it creates a key data pair and adds the key to this. After it has found a key it parsed the next token with the dataparser. This data can be of different types so it parses the data according to the type of token that it finds. This could be just a single entry of data, it could be a key used as data or an array of data. It adds this data to the KeyDataPair. After parsing the data it adds this to the list of KeyDataPairs. 
+
+After parsing all of the tokens in the file it closes the file, saving the KeyDataPairs in the list it has. When a new file is loaded this data is lost. 
+
+For parsing the KeyDataPairs into usable data a function has to be created which parses the list of KeyDataPairs into the correct data format. This has been done for all of the three ways that a yaml can be loaded into the program. This is just iterating through the list to find the appropriate KeyDataPairs before creating the correct data types. 
+
+
 
 ## Marker
 The `Marker` class is used to store marker data in a simple way. It contains the information we want to store and some methods to retrieve the data. The robot position is stored as a [`geometry_msgs::Pose`](http://docs.ros.org/api/geometry_msgs/html/msg/Pose.html). We also store the name of the marker as a `std::string` and the type of the marker as an enum `MarkerType`.
