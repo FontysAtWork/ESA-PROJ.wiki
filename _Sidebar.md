@@ -29,3 +29,6 @@
 * [[Custom nodes|custom-nodes]]
     * [[Keep-out map server|Keep-out-map-server]]
     * [[Panic node|Panic node]]
+    * [[Refbox receiver|Refbox receiver]]
+    * [[Task handler|Task handler]]
+    * [[Task executor|Task executor]]
