@@ -46,25 +46,20 @@ For purely trying out OctoMap, we need to launch the camera, and octomap itself.
 ``` 
 `broadcast_tf_node` gives the tf of the camera node relative to the map. The tf of the camera needs to be fed to this so the node knows where the camera is relative to the static map, so it can reliable scan a 3D object.
 
-------------------------------------------------------------------------------------
+We realized OctoMap wasn't suitable for building 3D models of objects and was more intended for navigation purposes, than for object recognition purposes.
 
 # New implementation
-An alternative for object detection, is PCL (Point Cloud Library). This is a library which can be used for point cloud processing. 
-<todo: more research>
+An alternative for the object detection is PCL ([Point Cloud Library](http://pointclouds.org/)). This is a library which can be used for point cloud processing. The library contains useful functions to work with point clouds, and should be suitable for recognizing objects.
+
+Besides PCL, we will keep using the realsense_camera ROS package. The realsense_camera ROS package is responsible for getting the camera input, which it will publish as `sensor_msgs/PointCloud` messages over multiple topics.
 
 ## Setup
 This library can be installed using the following commands:
 ```bash
 sudo apt-get update 
-sudo apt-get install libpcl1-dev
+sudo apt-get install libpcl1-dev ros-kinetic-pcl-ros ros-kinetic-realsense-camera realsense-uvcvideo
 ```
-Besides PCL, we will keep using the realsense_camera ROS package. This package can be installed using the following command:
-```bash
-sudo apt-get install ros-kinetic-realsense-camera
-```
-The realsense_camera ROS package is responsible for getting the camera input, which it will publish as `sensor_msgs/PointCloud` messages over multiple topics.
 
-sudo apt-get install realsense-uvcvideo
+## Launching
 
-----------------------------------------------------
-
+<todo>
