@@ -1,7 +1,7 @@
 This node was made to provide an easy way of stopping the robot base from moving in case of an emergency.
 It intercepts all velocity commands that are send by `move_base` and passes them to `~cmd_vel`, in case of an emergency its possible stop this by sending a boolean `true` to the node.
 
-If this boolean if set the node will send a twist message with speed 0 to `cmd_vel` and stop passing messages from `move_base/cmd_vel`. This should only be done in case of emergency and not to simply stop the robot, once the Boolean value is set it is impossible to reset it. You'll need to reset for it to start working again. The reasoning behind this that if you need to use this panic stop something has gone wrong and you'll need to reset anyway.
+If this boolean is set to `true` the node will send a twist message with speed 0 to `cmd_vel` and stops passing messages from `move_base/cmd_vel`. This should only be done in case of emergency and not to simply stop the robot, once the Boolean value is set it is impossible to reset it. You'll need to reset for it to start working again. The reasoning behind this that if you need to use this panic stop something has gone wrong and you'll need to reset anyway.
 
 ![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/emergency_stop/Panic%20node%20diagram.png)
 
