@@ -94,7 +94,7 @@ enum MarkerType {
 To store the map configuration we retrieved from the YAML file we use the `MapConfig` class. This contains a `std::string` containing the name, a ` geometry_msgs::Pose` with the origin of the map and the resolution, negate, occupied threshold and the free threshold as `double`. The values can be retrieved with some methods.
 
 ## CMake
-Because we want to combine Qt and ROS we have to create our own [`CMakeLists.txt`](https://github.com/minhtrietdiep/ESA-PROJ/blob/Gui/src/map_marker/CMakeLists.txt) to compile the code. We use the ROS compiler `catkin_make` and have to link the Qt library to this compiler.
+Because we want to combine Qt and ROS we have to create our own [`CMakeLists.txt`](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/fontys_at_work/map_marker/CMakeLists.txt) to compile the code. We use the ROS compiler `catkin_make` and have to link the Qt library to this compiler.
 
 **Do not change this unless you fully understand what you are doing!**
 

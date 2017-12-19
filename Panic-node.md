@@ -3,7 +3,7 @@ It intercepts all velocity commands that are send by `move_base` and passes them
 
 If this boolean is set to `true` the node will send a twist message with speed 0 to `cmd_vel` and stops passing messages from `move_base/cmd_vel`. This should only be done in case of emergency and not to simply stop the robot, once the Boolean value is set it is impossible to reset it. You'll need to reset for it to start working again. The reasoning behind this that if you need to use this panic stop something has gone wrong and you'll need to reset anyway.
 
-![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/emergency_stop/Panic%20node%20diagram.png)
+![Panic node diagram](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/emergency_stop/Panic%20node%20diagram.png)
 
 ## Subscribed topics
 

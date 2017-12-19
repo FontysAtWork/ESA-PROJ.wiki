@@ -9,7 +9,7 @@ All data is gathered from the map_server or map_saver. More on that [[here|Map-S
 ### Local image & data
 Creating a local image and data file is done by using the map_saver. This is explained in the map_server page on the wiki. 
 
-![Load map file](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Load-map-file.png)
+![Load map file](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Load-map-file.png)
 
 Loading in a map is done via the `Load map file:` section in the gui. The first way to load the image is by using the two buttons in this section. If one of the two has been loaded the checkmark gets marked to show it has been done. 
 
@@ -28,17 +28,17 @@ After you've loaded in a map it fills the left side of the gui. There is a click
 
 When you add a marker to the list, the marker will show up in the desired spot. This is in green for the shelf markers, light blue for the workstation markers, pink for the conveyor markers, orange for the waypoint markers and in purple for the precision markers. The robot itself is shown in a blue color. The current position of the robot has a box around it to show the size of the robot, the angle that the robot is positioned in and a arrow to indicate the direction. When a marker is selected in the view on the left the marker associated with it turns red. It will also create a box around the marker that shows the size, angle and direction of the marker. 
 
-![Set robot size](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Set-robot-size.png)
+![Set robot size](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Set-robot-size.png)
 
 The size of the robot can be edited on the right side with the `Set robot size` section. Here you can alter the width and the length of the robot to be shown on the image. 
 
 ## Creating markers
 
-![Whole marker section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers-full.png)
+![Whole marker section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Markers-full.png)
 
 Markers are used by the robot to find certain specific points within the map. The markers consist of five attributes. A name, a type, X position on the map, Y position on the map and an angle. Creating a marker is done in the `Markers` section of the gui. 
 
-![Markers left section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers-left.png)
+![Markers left section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Markers-left.png)
 
 At the top left of the `Marker` section is the spot where the current information about the markers is shown. At the left side of this is the type of the marker shown and on the right side the other information. There are five types available as specified by the competition rules. The types are shelf, workstation, conveyor, waypoint and precision placement. The type of marker adds a prefix to the name of the marker. 
 
@@ -48,7 +48,7 @@ On the image portion of the gui, the whole left side, there is an overlay that i
 
 In the bottom of the left side is where you can view the list of the current markers. When selecting a new marker the details of the marker line shown in the top section. The marker is also selected in the image and it shows a box around the marker. This box is angled at the angle set within the marker and an arrow pointing in its direction. 
 
-![Marker right section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Markers-right.png)
+![Marker right section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Markers-right.png)
 
 At the right section of the marker section are the buttons to interact with the markers. There are ten buttons in total. 
 
@@ -74,12 +74,12 @@ The `Move to selected marker` gets the selected marker and send the position of 
 
 ## Creating no-go zones
 
-![Whole nogo section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/NoGoLines-full.png)
+![Whole nogo section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/NoGoLines-full.png)
 
 No go lines are used by the robot to avoid certain areas. These lines consist of two point on the map and a line will be drawn between these two points, the robot will not pass this line. If a box or other form is created the robot will not go inside of the box. 
 
 
-![No go lines left section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/NoGoLines-left.png)
+![No go lines left section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/NoGoLines-left.png)
 
 At the top left of the `NoGoLines` section is the spot where the current information about the line is shown. This shows the x and y coordinates of the two points and the name of the line. 
 
@@ -87,7 +87,7 @@ On the image portion of the gui, the whole left side, there is an overlay that i
 
 In the bottom of the left side is where you can view the list of the current lines. When selecting a new line the details of the line is shown in the top section. 
 
-![No go lines right section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/NoGoLines-right.png)
+![No go lines right section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/NoGoLines-right.png)
 
 At the right section of the marker section are the buttons and radiobuttons to interact with the lines. There are eight buttons in total and two radiobuttons. 
 
@@ -113,7 +113,7 @@ The information that is given to the robot by using the map_marker is the marker
 
 ## Connecting to ROS core
 
-![Connect to ROS master section](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/img/map_marker/Connect-to-ROS-master.png)
+![Connect to ROS master section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Connect-to-ROS-master.png)
 
 Connecting to a ROS master is required to start the rest of the gui. This section of the gui is used to connect the gui to the ros master that is running. There are two ways to connect to a ROS master, either with the environment variables set in ROS or with a master url and host ip. Standard the environment variables are used and the textboxes are disabled. When the checkmark is deselected the option to use the remote ROS master becomes available. 
 

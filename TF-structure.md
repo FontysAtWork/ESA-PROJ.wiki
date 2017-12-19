@@ -1,6 +1,6 @@
 The navigation stack relies on [TF2](http://wiki.ros.org/tf2) to keep track of the wheels, sensors, etc. The current implementation of the navigation stack has the following tf layout:
 
-![-](https://raw.githubusercontent.com/minhtrietdiep/ESA-PROJ/master/img/tf/tf_tree_navigation_stack.png)
+![TF Tree](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/tf/tf_tree_navigation_stack.png)
 
 ## Map to odom
 The map to odom frame is filled by [AMCL](http://wiki.ros.org/amcl). This frame provides a static reference for other tf frames in map space (0,0 on the map). AMCL publishes the robots position as retrieved from the LiDAR sensors in this frame. 
