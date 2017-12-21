@@ -13,7 +13,7 @@ Unfortunately `rosdep` does not recognize all dependencies for some reason. Use 
 
 If you use ROS Indigo (Ubuntu 14.04 LTS)
 ```bash
-sudo apt install ros-indigo-teleop-twist-keyboard ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon ros-indigo-map-server ros-indigo-laser-scan-matcher ros-indigo-teleop-twist-joy gksu ros-indigo-realsense-camera ros-indigo-octomap* 
+sudo apt install ros-indigo-teleop-twist-keyboard ros-indigo-map-server ros-indigo-convex-decomposition ros-indigo-ivcon ros-indigo-map-server ros-indigo-laser-scan-matcher ros-indigo-teleop-twist-joy gksu ros-indigo-realsense-camera protobuf-compiler ros-indigo-octomap* 
 ```
 
 If you use ROS Kinetic (Ubuntu 16.04 LTS)
