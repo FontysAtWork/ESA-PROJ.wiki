@@ -24,6 +24,15 @@ sudo apt install ros-kinetic-teleop-twist-keyboard ros-kinetic-map-server ros-ki
 
 To get the refbox to compile you need to run the commands (at least step 1 and 2) from [this page.](https://github.com/industrial-robotics/atwork_central_factory_hub)
 
+The commands are:
+
+```bash
+sudo add-apt-repository ppa:timn/clips
+sudo apt-get update
+sudo apt-get install libmodbus-dev libclips-dev clips libclipsmm-dev protobuf-compiler libprotobuf-dev libprotoc-dev libmodbus-dev libglibmm-2.4-dev libgtkmm-3.0-dev libncurses5-dev libncursesw5-dev libyaml-cpp-dev libavahi-client-dev git libssl-dev libelf-dev mongodb-clients mongodb libzmq3-dev
+```
+
+
 Now build the project with `catkin_make`. Note: It is possible that the catkin_make process gives an error. In that case try to re-run catkin_make. 
 
 ```bash
