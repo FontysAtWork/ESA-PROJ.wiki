@@ -46,7 +46,7 @@ It is now possible to select the baxter robot by changing the `ROBOT` parameter 
 Before we can use the launch files we need to prepare our environment (once), build the packages using catkin_make and start the [[ robot hardware|youbot-hardware-setup ]]. For more information view the [[ Robot controller setup|Robot-controller-setup ]] page. Also we need to source the setup bash file using the following command (from the workspace):
 
 ``` bash
-source devel/setup.bash
+source setup.bash
 ```
 
 Also make sure the launchfiles are generated from the [[ template files|Template-files ]] using the following command (from the workspace folder):
@@ -78,14 +78,14 @@ roslaunch faw map_create.launch
 This launches the navigation stack with [[ gmapping_slam|Gmapping-Slam ]] and enables the user to manually drive around the robot using a [[ joypad|Joystick-teleop ]]. It is recommended to launch rviz using the command below (in a new terminal from the workspace). Please note that you need to source the setup bash file before running rviz. Otherwise the robot model is not correctly loaded. In rviz add the map and robotmodel to view the mapping progress clearly.
 
 ``` bash
-source devel/setup.bash &&
+source setup.bash &&
 rosrun rviz rviz
 ```
 
 When the map looks good in rviz it's time to save it. To do so use the following commands (from the workspace):
 
 ``` bash
-source devel/setup.bash &&
+source setup.bash &&
 roscd faw/ &&
 rosrun map_server map_saver -f <mapname>
 ```
@@ -99,7 +99,7 @@ It is also possible to run rviz from the external laptop. The commands for runni
 When a map is created we can start the robot in navigation mode. Please note that before you start the navigation stack that the robot is in the same position as when you started creating the map. Otherwise the robot is incorrectly placed in the map. This because the original position is static. Now we can start the navigation stack in navigation mode (from the workspace):
 
 ``` bash
-source devel/setup.bash &&
+source setup.bash &&
 roslaunch faw nav_only.launch
 ```
 
@@ -109,6 +109,6 @@ Now the robot is ready to navigate the map by receiving [geometry_msgs/PoseStamp
 Before the competition starts each team gets time to create markers on the map. To do this we made a GUI tool. It shows the map, robot position on the map and created markers. It also allows to create and save markers. For more info see the [[ Map marker UI|Map-marker-user-interface ]] description. It can be started with the following command (from the workspace):
 
 ``` bash
-source devel/setup.bash &&
+source setup.bash &&
 rosrun map_marker map_marker
 ```
