@@ -1,3 +1,47 @@
+## Launchfile structure
+In order to simplify the startup of the robot in pre-competition and during the competition launch files have been created. 
+
+![-](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/launchfiles/launchfiles.png)
+
+The structure of the launch files is divided into two separate categories (and also physical locations); generic and robot specific. Generic files are located in `src/fontys_at_work/faw/launch` and robot specific files are located in `src/[robot name]/[robot name]/launch` (for example `src/youbot/youbot/launch`). The primary reason is that we wanted our launch file structure to support multiple robot platforms. The launch files have the following content and goals:
+
+| Name            | Generic / Robot specific | Description                                                                              |
+|-----------------|--------------------------|------------------------------------------------------------------------------------------|
+| map_create      | Generic                  | Create a map by driving the robot around the arena                                       |
+| map_normal_save | Generic                  | Save the map to file when running map_create                                             |
+| pre_competition | Generic                  | Run the robot in navigation mode and run map_marker GUI to create markers and nogo zones |
+| map_nogo_save   | Generic                  | Save the nogo zones map when running pre_competition                                     |
+| competition     | Generic                  | Run the robot in competition mode (with referee)                                         |
+| gamepad         | Generic                  | Start-up gamepad interface to manually drive robot via cmd_vel                           |
+| navigation      | Robot specific           | Start the robots autonomous navigation stack.                                            |
+| map_create      | Robot_specific           | Start-up the robot driver, mapping sensors and mapping algorithm.                        |
+
+
+The selection of the robot is made in the setup.bash file (located in the workspace folder). This file contains the following user variables:
+
+
+| Variable | Option(s)  | Description                                                                                         |
+|----------|------------|-----------------------------------------------------------------------------------------------------|
+| ROBOT    | youbot     | Set the robot platform to use when launching.                                                       |
+| SIM      | true false | If true run in simulation mode (simulator launched separately) If false run on real robot platform. |
+
+Note that the robot value needs to match the `[robot name]` in the robot specific path mentioned earlier.
+
+### Adding a new robot platform
+With the current launch file structure it is possible to add a new robot platform to the src folder. For this example we will add a robot platform called baxter. We need to add a folder into src called baxter. In this baxter folder we create the package baxter
+
+`mkdir baxter && cd baxter && catkin_create_pkg baxter rospy roscpp std_msgs`
+
+Next, in the baxter package, we need to create the launch folder add the necessary launch files.
+* launch/navigation.launch
+* launch/map_create.launch
+
+What's in these launch files is up to the person(s) implementing it. But keep in mind that the original intention of the launch remains in tact. This creates a minimum implementation of the baxter robot. The next is to extend the create launch-files with robot specific nodes / launch files. 
+
+It is now possible to select the baxter robot by changing the `ROBOT` parameter in the setup.bash file (workspace folder). The source the setup.bash file to change to the new platform.
+
+`source setup.bash`
+
 ## Pre-launch setup
 Before we can use the launch files we need to prepare our environment (once), build the packages using catkin_make and start the [[ robot hardware|youbot-hardware-setup ]]. For more information view the [[ Robot controller setup|Robot-controller-setup ]] page. Also we need to source the setup bash file using the following command (from the workspace):
 
