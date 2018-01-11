@@ -19,7 +19,7 @@ sudo apt install ros-indigo-teleop-twist-keyboard ros-indigo-map-server ros-indi
 If you use ROS Kinetic (Ubuntu 16.04 LTS)
 ```bash
 sudo apt install ros-kinetic-teleop-twist-keyboard ros-kinetic-map-server ros-kinetic-convex-decomposition ros-kinetic-ivcon ros-kinetic-map-server ros-kinetic-laser-scan-matcher ros-kinetic-teleop-twist-joy gksu
- ros-kinetic-realsense-camera ros-kinetic-octomap* 
+ ros-kinetic-realsense-camera ros-kinetic-urg-node ros-kinetic-move-base ros-kinetic-octomap* 
 ```
 
 To get the refbox to compile you need to run the commands (at least step 1 and 2) from [this page.](https://github.com/industrial-robotics/atwork_central_factory_hub)
