@@ -8,17 +8,17 @@ ROS offers three different types of costmap: [static](http://wiki.ros.org/costma
 
 ![Keepout flow](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/keepout_map_server/keepout_flow.png)
 
-ROS however doesn't have a node with this implementation. For this reason we create our own node (keepout_map_server). This node supports drawing lines and squares on a map. It then publishes the map at a preset interval. 
+ROS however doesn't have a node with this implementation. For this reason we create our own node (nogo_zone_map_server). This node supports drawing lines and squares on a map. It then publishes the map at a preset interval. 
 
 ## Subscribed topics
 
 `~<name>/clear` ([std_msgs/Empty](http://docs.ros.org/api/std_msgs/html/msg/Empty.html)) <br />
 Clear all pixels of the map (set their value to -1).
 
-`~<name>/drawline` (keepout_map_server/Line) <br />
+`~<name>/drawline` (nogo_zone_map_server/Line) <br />
 Draw a line on the map.
 
-`~<name>/drawsquare` (keepout_map_server/Square) <br />
+`~<name>/drawsquare` (nogo_zone_map_server/Square) <br />
 Draw as square on the map.
 
 ## Published topics
@@ -42,7 +42,7 @@ Publish interval of the map in seconds.
 
 ## Messages
 
-### keepout_map_server/Line
+### nogo_zone_map_server/Line
 
 `x1` <br />
 X coordinate of the first point on the map.
@@ -59,7 +59,7 @@ Y coordinate of the second point on the map.
 `gradient` <br />
 Gradient of the line (-1: empty space, 0: passable map area, 100: obstacle)
 
-### keepout_map_server/Line
+### nogo_zone_map_server/Line
 
 `x` <br />
 X coordinate of the square top-left on the map.
