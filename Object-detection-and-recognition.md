@@ -51,7 +51,7 @@ Sadly we noticed a shift between the depth image and the color image , which add
 
 Still this seems to be a viable solution if the images are mapped correctly, as it doesn't depend on external libraries which aren't very compatible with newer distributions and/or other libraries.
 
-# Conclusion
+# Future recommendations
 
 Due to the completely integrated ORK solution not being available any more in ROS Kinetic we had to find another way. We explored several options to realize this and we decided that we could best continue with going the OpenCV matching method. The other methods weren’t suitable for recognizing objects or would need implementation of some complex functionality. Time constraints and lack of working available pre-existing solutions made it hard to finish implementing this solution in time. If this is to be used further, we’d recommend to continue with the OpenCV recognition and then to make a recognition model with some depth info.
 
