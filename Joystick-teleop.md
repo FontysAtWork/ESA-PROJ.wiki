@@ -12,4 +12,6 @@ On the PS4 controller:
 
 The slow movement speed should always be used, unless navigating is not necessary. If the robot has been moved at high speed, the navigation stack needs to be restarted with the robot in its home position, for it to be able to accurately locate itself again.
 
-
+__Note: __ On Ubuntu 16.04 the controls are mapped differently:
+* △ moves the robot slowly.
+* □ moves the robot quickly.
