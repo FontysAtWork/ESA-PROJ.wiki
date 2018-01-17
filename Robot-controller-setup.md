@@ -1,6 +1,6 @@
 # Robot controller OS setup
 
-The current repository version uses ROS kinetic (Ubuntu 16.04). The [[ Navigation-stack|Navigation stack ]]
+The current repository version uses ROS kinetic (Ubuntu 16.04). The [[ Navigation stack|Navigation-stack ]]
 ## Workspace
 After cloning the repo go into the catkin workspace. Run `rosdep` to install dependencies:
 
