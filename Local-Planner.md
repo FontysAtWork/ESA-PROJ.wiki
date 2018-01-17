@@ -1,6 +1,7 @@
+This page gives information about the standard [local planner](http://wiki.ros.org/base_local_planner) used in the ROS navigation stack. 
 
-We currently use the standard [local planner](http://wiki.ros.org/base_local_planner) provided in the ROS navigation stack. 
-
+We currently use the [DWA Local-Planner | DWA-Local-Planner] instead of this one since according to our testing it gives better results.
+ 
 ## Configuration  
 
 ## Parameters
@@ -76,17 +77,4 @@ Whether to use the Dynamic Window Approach (DWA)_ or whether to use Trajectory R
 `~<name>/oscillation_reset_dist (double, 0.01)`  
 How far the robot must travel in meters before oscillation flags are reset
 
-## Alternative planners
-We've looked at different local planners and what algorithms they use for navigation.
-As of now we've researched several planners but haven't had the time to test their performance.
  
-### DWA local planner
-the [dwa planner](http://wiki.ros.org/dwa_local_planner) is a package that specifically implements a dwa algorithm.
-
-Here are the DWA-specific arguments.
-
-`~<name>/path_distance_bias (double, default: 32.0)`  
-The weighting for how much the controller should stay close to the path it was given
-
-`~<name>/goal_distance_bias (double, default: 24.0)`  
-The weighting for how much the controller should attempt to reach its local goal, also controls speed
