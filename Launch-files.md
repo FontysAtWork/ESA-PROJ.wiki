@@ -85,24 +85,27 @@ roslaunch faw map_normal_save.launch
 It is also possible to run rviz from the external laptop. The commands for running are the same as described above. So I will not repeat myself. 
 
 ## Pre-competition
-Now that we have a map of the arena we can start-up the robot in pre-competition mode. This means running the [[ Navigation stack|Navigation-stack ]]
-
-## Navigation in a map
+Now that we have a map of the arena we can start-up the robot in pre-competition mode. This means running the [[ Navigation stack|Navigation-stack ]] and starting our custom [[ User interface|Map-marker-user-interface ]]. This mode enables us to create work areas and no-go zones.
 
 ### Robot
-When a map is created we can start the robot in navigation mode. Please note that before you start the navigation stack that the robot is in the same position as when you started creating the map. Otherwise the robot is incorrectly placed in the map. This because the original position is static. Now we can start the navigation stack in navigation mode (from the workspace):
+On the robot we start the robot in pre-competition mode with the following launchfile:
 
 ``` bash
 source setup.bash &&
-roslaunch faw nav_only.launch
+roslaunch faw pre_competition.launch
 ```
 
-Now the robot is ready to navigate the map by receiving [geometry_msgs/PoseStamped](geometry_msgs/PoseStamped) message from another node on the move_base_simple/goal topic.
-
-### GUI laptop
-Before the competition starts each team gets time to create markers on the map. To do this we made a GUI tool. It shows the map, robot position on the map and created markers. It also allows to create and save markers. For more info see the [[ Map marker UI|Map-marker-user-interface ]] description. It can be started with the following command (from the workspace):
+When you are done create markers and no-go zones there is one last step, saving the no-go zones. This can be done with the following command (from a separate terminal).
 
 ``` bash
 source setup.bash &&
-rosrun map_marker map_marker
+roslaunch faw map_nogo_save.launch
+```
+
+## Competition
+Now that we have all the markers and no-go zones defined we can start the robot in competition mode. Note that currently this mode does not function. We did provide the launch file structure but didn't have time to implement the competition behaviour. 
+
+``` bash
+source setup.bash &&
+roslaunch faw competition.launch
 ```
