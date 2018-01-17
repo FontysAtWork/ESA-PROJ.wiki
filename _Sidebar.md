@@ -15,7 +15,7 @@
     * [[IMU|IMU]]
     * [[Odometry|Odometry]]
   * [[Map Server|Map-Server]]
-  * [[Gmapping SLAM (creating the map)|Gmapping-Slam]]
+  * [[Gmapping SLAM (creating the map)|Gmapping-SLAM-(creating-the-map)]]
   * [[AMCL|Amcl]]
   * [[Joystick teleop|Joystick-teleop]]
 * [[Map marker user interface|Map-marker-user-interface]]
