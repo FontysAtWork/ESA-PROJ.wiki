@@ -1,7 +1,7 @@
 
-We currently use the standard [dwa_local_planner](http://wiki.ros.org/dwa_local_planner) used in combination with the ROS navigation stack. 
+We currently use the [dwa_local_planner](http://wiki.ros.org/dwa_local_planner) used in combination with the ROS navigation stack. 
 
-we’ve chosen to use the dwa_local_planner, there are several reasons for this. It
+We’ve chosen to use the dwa_local_planner, there are several reasons for this. It
 is fairly well supported and kept up-to- date, is has support for holonomic type drives and in
 comparison to the trajectory_planner that was originally being used it allows for more
 freedom of movement making it possible to take full advantage of the omni wheels by driving
