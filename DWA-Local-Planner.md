@@ -1,5 +1,12 @@
 
-We currently use the standard [local planner](http://wiki.ros.org/base_local_planner) provided in the ROS navigation stack. 
+We currently use the standard [dwa_local_planner](http://wiki.ros.org/dwa_local_planner) used in combination with the ROS navigation stack. 
+
+we’ve chosen to use the dwa_local_planner, there are several reasons for this. It
+is fairly well supported and kept up-to- date, is has support for holonomic type drives and in
+comparison to the trajectory_planner that was originally being used it allows for more
+freedom of movement making it possible to take full advantage of the omni wheels by driving
+backwards and sideways. From what we’ve read on the accuracy of this planner it exceeds
+the trajectory_planner [ROS Navigation Tuning Guide, 2016](http://kaiyuzheng.me/documents/navguide.pdf) and our own testing confirms this
 
 ## Configuration  
 
@@ -108,12 +115,19 @@ As of now we've researched several planners but haven't had the time to test the
 ### DWA local planner
 the [dwa planner](http://wiki.ros.org/dwa_local_planner) is a package that specifically implements a dwa algorithm.
 
-Here are the DWA-specific arguments.
+###teb_local_planner
+When researching these by looking at their documentation, already working projects and
+other people’s experiences we quickly realized that the [teb_local_planner](wiki.ros.org/teb_local_planner) would not work for
+us because the current version only works with non-holonomic type robots and we use a
+robotbase with omni wheels(holonomic).
 
-`~<name>/path_distance_bias (double, default: 32.0)`  
-The weighting for how much the controller should stay close to the path it was given
-
-`~<name>/goal_distance_bias (double, default: 24.0)`  
-The weighting for how much the controller should attempt to reach its local goal, also controls speed
-
-
+###eband_local_planner
+We tried to implement the [eband_local_planner](wiki.ros.org/eband_local_planner) since this planner tries to minimise
+computational requirements which is important considering that we run all of our software on
+a laptop connected to the wheel platform. however the current implementation is mostly
+tested for non-holonomic drives, while it has support for holonomic type drives this
+functionality was developed very early on, hasn’t been tested since and isn’t being actively
+developed. This is why we decided against using this planner, this project needs to be able
+to stay up-to- date and we’d like to be able to periodically update all the software so that we
+can take advantage of new developments which won’t be possible when software isn’t
+actively being developed.
