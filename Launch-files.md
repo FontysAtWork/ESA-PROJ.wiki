@@ -59,8 +59,6 @@ export ROS_MASTER_URI=http://<master_ip>:11311/
 The first line publishes your own ip address to ROS. This is needed because we don't have hostnames (or DNS) setup. Otherwise the master cannot find us. The second line sets the URL of the ROS master. This master is located on the laptop running the navigation stack on the robot.
 
 ## Creating a map
-
-### Robot
 When creating a map we start the navigation stack in mapping mode using the following command:
 
 ``` bash
@@ -80,9 +78,6 @@ When the map looks good in rviz it's time to save it. To do so use the following
 source setup.bash &&
 roslaunch faw map_normal_save.launch
 ```
-
-### GUI laptop
-It is also possible to run rviz from the external laptop. The commands for running are the same as described above. So I will not repeat myself. 
 
 ## Pre-competition
 Now that we have a map of the arena we can start-up the robot in pre-competition mode. This means running the [[ Navigation stack|Navigation-stack ]] and starting our custom [[ User interface|Map-marker-user-interface ]]. This mode enables us to create work areas and no-go zones.
