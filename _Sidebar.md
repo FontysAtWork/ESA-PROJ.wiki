@@ -5,6 +5,7 @@
 * [[Navigation stack|Navigation-stack]]
   * [[TF structure|TF-structure]]
   * [[Move base|Move-Base]]
+    *[[DWA Local Planner|DWA-Local-Planner]]
     * [[Local Planner|Local-Planner]]
     * [[Global Planner|Global-Planner]]
     * [[Move Base config|Move-Base-Config]]
