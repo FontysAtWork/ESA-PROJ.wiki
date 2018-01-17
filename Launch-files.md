@@ -36,9 +36,9 @@ Next, in the baxter package, we need to create the launch folder add the necessa
 * launch/navigation.launch
 * launch/map_create.launch
 
-What's in these launch files is up to the person(s) implementing it. But keep in mind that the original intention of the launch remains in tact. This creates a minimum implementation of the baxter robot. The next is to extend the create launch-files with robot specific nodes / launch files. 
+What's in these launch files is up to the person(s) implementing it. But keep in mind that the original intention of the launch remains in tact. This creates a minimum implementation of the baxter robot. The next step is to extend the launch-files with robot specific nodes / launch files. 
 
-It is now possible to select the baxter robot by changing the `ROBOT` parameter in the setup.bash file (workspace folder). The source the setup.bash file to change to the new platform.
+It is now possible to select the baxter robot by changing the `ROBOT` parameter in the setup.bash file (workspace folder). Then source the setup.bash file to change to the new platform.
 
 `source setup.bash`
 
@@ -49,14 +49,6 @@ Before we can use the launch files we need to prepare our environment (once), bu
 source setup.bash
 ```
 
-Also make sure the launchfiles are generated from the [[ template files|Template-files ]] using the following command (from the workspace folder):
-
-``` bash
-/src/youbot/faw/templates/build_launch.sh
-```
-
-
-
 **Note:** When using multiple systems we need to execute some extra commands so they are able to communicate with each other:
 
 ``` bash
@@ -64,7 +56,7 @@ export ROS_IP=<local ip>
 export ROS_MASTER_URI=http://<master_ip>:11311/
 ```
 
-The first line publishes your own ip address to ROS. this is needed because we don't have hostnames (or DNS) setup. Otherwise the master cannot find us. The second line sets the URL of the ROS master. This master is located on the laptop running the navigation stack on the robot.
+The first line publishes your own ip address to ROS. This is needed because we don't have hostnames (or DNS) setup. Otherwise the master cannot find us. The second line sets the URL of the ROS master. This master is located on the laptop running the navigation stack on the robot.
 
 ## Creating a map
 
@@ -79,15 +71,14 @@ This launches the navigation stack with [[ gmapping_slam|Gmapping-Slam ]] and en
 
 ``` bash
 source setup.bash &&
-rosrun rviz rviz
+roslaunch faw rviz.launch
 ```
 
-When the map looks good in rviz it's time to save it. To do so use the following commands (from the workspace):
+When the map looks good in rviz it's time to save it. To do so use the following commands (from the workspace in a separate terminal):
 
 ``` bash
 source setup.bash &&
-roscd faw/ &&
-rosrun map_server map_saver -f <mapname>
+roslaunch faw map_normal_save.launch
 ```
 
 ### GUI laptop
