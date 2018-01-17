@@ -8,7 +8,6 @@
     * [[DWA Local Planner|DWA-Local-Planner]]
     * [[Local Planner|Local-Planner]]
     * [[Global Planner|Global-Planner]]
-    * [[Move Base config|Move-Base-Config]]
     * [[Costmaps|Costmaps]]
     * [[Recovery behaviour|Recovery-Behaviour]]
   * [[Sensors|Sensors]]
