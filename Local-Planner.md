@@ -1,6 +1,6 @@
 This page gives information about the standard [local planner](http://wiki.ros.org/base_local_planner) used in the ROS navigation stack. 
 
-We currently use the [DWA Local-Planner | DWA-Local-Planner] instead of this one since according to our testing it gives better results.
+We currently use the [[DWA Local-Planner | DWA-Local-Planner]] instead of this one since according to our testing it gives better results.
  
 ## Configuration  
 
