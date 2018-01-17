@@ -84,6 +84,9 @@ roslaunch faw map_normal_save.launch
 ### GUI laptop
 It is also possible to run rviz from the external laptop. The commands for running are the same as described above. So I will not repeat myself. 
 
+## Pre-competition
+Now that we have a map of the arena we can start-up the robot in pre-competition mode. This means running the [[ Navigation stack|Navigation-stack ]]
+
 ## Navigation in a map
 
 ### Robot
