@@ -1,5 +1,5 @@
 ## Marking no-go zones
-***TODO: UI interaction description and publish, layer descriptions*** 
+In order to mark no-go zones we've written a custom [[ ROS package|No-go-map-server ]]. 
 
 See [[the interface|How-to-use-the-interface#creating-no-go-zones]] on how to do this.
 
