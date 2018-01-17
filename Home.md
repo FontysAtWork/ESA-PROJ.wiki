@@ -10,9 +10,6 @@ The repository itself is the catkin workspace so you can work from the cloned fo
 
 When the system setup is done look at the [[ Launch files page|Launch-files ]] for launch instructions on how to start the robot platform.
 
-## Template files  
-Check the [[Template file page|Template-files]] for information on why we use template files to create launch files and how they are structured.
-
 ## Building and running  
 1. `cd` into the root of the git repo. This is the catkin workspace. Run `catkin_make` and wait for it to be done.
 2. Setup the launch files by building from the template files. Run `src/youbot/faw/templates/build_launch.sh`.

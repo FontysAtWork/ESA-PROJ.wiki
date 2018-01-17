@@ -36,9 +36,9 @@ Next, in the baxter package, we need to create the launch folder add the necessa
 * launch/navigation.launch
 * launch/map_create.launch
 
-What's in these launch files is up to the person(s) implementing it. But keep in mind that the original intention of the launch remains in tact. This creates a minimum implementation of the baxter robot. The next is to extend the create launch-files with robot specific nodes / launch files. 
+What's in these launch files is up to the person(s) implementing it. But keep in mind that the original intention of the launch remains in tact. This creates a minimum implementation of the baxter robot. The next step is to extend the launch-files with robot specific nodes / launch files. 
 
-It is now possible to select the baxter robot by changing the `ROBOT` parameter in the setup.bash file (workspace folder). The source the setup.bash file to change to the new platform.
+It is now possible to select the baxter robot by changing the `ROBOT` parameter in the setup.bash file (workspace folder). Then source the setup.bash file to change to the new platform.
 
 `source setup.bash`
 
@@ -46,16 +46,8 @@ It is now possible to select the baxter robot by changing the `ROBOT` parameter 
 Before we can use the launch files we need to prepare our environment (once), build the packages using catkin_make and start the [[ robot hardware|youbot-hardware-setup ]]. For more information view the [[ Robot controller setup|Robot-controller-setup ]] page. Also we need to source the setup bash file using the following command (from the workspace):
 
 ``` bash
-source devel/setup.bash
+source setup.bash
 ```
-
-Also make sure the launchfiles are generated from the [[ template files|Template-files ]] using the following command (from the workspace folder):
-
-``` bash
-/src/youbot/faw/templates/build_launch.sh
-```
-
-
 
 **Note:** When using multiple systems we need to execute some extra commands so they are able to communicate with each other:
 
@@ -64,11 +56,9 @@ export ROS_IP=<local ip>
 export ROS_MASTER_URI=http://<master_ip>:11311/
 ```
 
-The first line publishes your own ip address to ROS. this is needed because we don't have hostnames (or DNS) setup. Otherwise the master cannot find us. The second line sets the URL of the ROS master. This master is located on the laptop running the navigation stack on the robot.
+The first line publishes your own ip address to ROS. This is needed because we don't have hostnames (or DNS) setup. Otherwise the master cannot find us. The second line sets the URL of the ROS master. This master is located on the laptop running the navigation stack on the robot.
 
 ## Creating a map
-
-### Robot
 When creating a map we start the navigation stack in mapping mode using the following command:
 
 ``` bash
@@ -78,37 +68,39 @@ roslaunch faw map_create.launch
 This launches the navigation stack with [[ gmapping_slam|Gmapping-Slam ]] and enables the user to manually drive around the robot using a [[ joypad|Joystick-teleop ]]. It is recommended to launch rviz using the command below (in a new terminal from the workspace). Please note that you need to source the setup bash file before running rviz. Otherwise the robot model is not correctly loaded. In rviz add the map and robotmodel to view the mapping progress clearly.
 
 ``` bash
-source devel/setup.bash &&
-rosrun rviz rviz
+source setup.bash &&
+roslaunch faw rviz.launch
 ```
 
-When the map looks good in rviz it's time to save it. To do so use the following commands (from the workspace):
+When the map looks good in rviz it's time to save it. To do so use the following commands (from the workspace in a separate terminal):
 
 ``` bash
-source devel/setup.bash &&
-roscd faw/ &&
-rosrun map_server map_saver -f <mapname>
+source setup.bash &&
+roslaunch faw map_normal_save.launch
 ```
 
-### GUI laptop
-It is also possible to run rviz from the external laptop. The commands for running are the same as described above. So I will not repeat myself. 
-
-## Navigation in a map
+## Pre-competition
+Now that we have a map of the arena we can start-up the robot in pre-competition mode. This means running the [[ Navigation stack|Navigation-stack ]] and starting our custom [[ User interface|Map-marker-user-interface ]]. This mode enables us to create work areas and no-go zones.
 
 ### Robot
-When a map is created we can start the robot in navigation mode. Please note that before you start the navigation stack that the robot is in the same position as when you started creating the map. Otherwise the robot is incorrectly placed in the map. This because the original position is static. Now we can start the navigation stack in navigation mode (from the workspace):
+On the robot we start the robot in pre-competition mode with the following launchfile:
 
 ``` bash
-source devel/setup.bash &&
-roslaunch faw nav_only.launch
+source setup.bash &&
+roslaunch faw pre_competition.launch
 ```
 
-Now the robot is ready to navigate the map by receiving [geometry_msgs/PoseStamped](geometry_msgs/PoseStamped) message from another node on the move_base_simple/goal topic.
-
-### GUI laptop
-Before the competition starts each team gets time to create markers on the map. To do this we made a GUI tool. It shows the map, robot position on the map and created markers. It also allows to create and save markers. For more info see the [[ Map marker UI|Map-marker-user-interface ]] description. It can be started with the following command (from the workspace):
+When you are done create markers and no-go zones there is one last step, saving the no-go zones. This can be done with the following command (from a separate terminal).
 
 ``` bash
-source devel/setup.bash &&
-rosrun map_marker map_marker
+source setup.bash &&
+roslaunch faw map_nogo_save.launch
+```
+
+## Competition
+Now that we have all the markers and no-go zones defined we can start the robot in competition mode. Note that currently this mode does not function. We did provide the launch file structure but didn't have time to implement the competition behaviour. 
+
+``` bash
+source setup.bash &&
+roslaunch faw competition.launch
 ```

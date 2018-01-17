@@ -25,7 +25,7 @@ Note that the back laser has a rotation in the roll and pitch angles and not in 
 ## ROS driver selection
 the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is depricated and only supported up until ROS jade. That's why if the switch to ROS kinetic is made a replacement package will need to be integrated, [urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but this hasn't been tested yet.
 
-
+**Update:** We've since moved to ROS Kinetic. We now use the [urg_node](http://wiki.ros.org/urg_node) for reading the LiDAR output. It is indeed a drop-in replacement for the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package.
 
 ## Remapping LiDAR topics
 The driver nodes for the LiDARs publish the information on separate ROS topics (`/scan_front` and `/scan_back`). However AMCL only excepts one source for laser scans. This means they need to be combined. We first approached this by using the laserscan_multi_merger node from the [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) package. 
