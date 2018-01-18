@@ -1,9 +1,9 @@
 ## Using the GUI
 
-When you start the gui only two things are possible. This is loading in a map and yaml with the buttons and connecting to the ROS master. After connecting to the ROS master the option to dynamically load an image is added. Before continuing with the gui you need to load a map, either with the button or dynamically. After this has been done the rest of the gui becomes available. 
+When you start the GUI only two things are possible. Loading in a map and YAML with the buttons, and connecting to the ROS master. After connecting to the ROS master the option to dynamically load an image is added. Before continuing with the GUI you need to load a map, either with the button or dynamically. After this has been done the rest of the GUI becomes available. 
 
 ## Loading map
-There are two ways of showing the map into the gui. This is always via a local image and data file, the method or importing the data is different though. The first way is using the buttons to load the image and yaml file into the gui, the second way is starting the map_server with the image and yaml file and then getting the data from this server. 
+There are two ways of showing the map into the GUI. This is always via a local image and data file. The method for importing the data is different though. The first way is using the buttons to load the image and YAML file into the GUI. The second way is starting the map_server with the image and YAML file and then getting the data from this server. 
 
 All data is gathered from the map_server or map_saver. More on that [[here|Map-Server]]. 
 ### Local image & data
@@ -11,7 +11,7 @@ Creating a local image and data file is done by using the map_saver. This is exp
 
 ![Load map file](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Load-map-file.png)
 
-Loading in a map is done via the `Load map file:` section in the gui. The first way to load the image is by using the two buttons in this section. If one of the two has been loaded the checkmark gets marked to show it has been done. 
+Loading in a map is done via the `Load map file:` section in the GUI. The first way to load the image is by using the two buttons in this section. If one of the two has been loaded the checkmark gets marked to show it has been done. 
 
 The second way to load the map is by clicking the `Dynamically load image` checkmark. This will start the timer to update the map every 3 seconds. The map_server has to have been started with an image to show. 
 
