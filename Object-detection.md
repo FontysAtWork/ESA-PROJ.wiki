@@ -1,4 +1,4 @@
-# Object detection and recognition
+# Object detection
 
 The robot needs to recognize several different objects, for example metal bars or screws. We're using a camera with depth sensor to achieve this.
 
