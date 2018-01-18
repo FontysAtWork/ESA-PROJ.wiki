@@ -31,6 +31,7 @@ We explored several alternatives to replace ORK:
 ## Octomap
 
 We tried to use [OctoMap](https://octomap.github.io/). We managed to get a world model when we had a usable tf from the robot, but we didn't manage to find a way to make an object model from the world model, nor did we find an API option to separate the objects from the surfaces they are resting on. After some additional research we figured out OctoMap wasn't suitable for tabletop object recognition, as it's designed for area mapping and collision avoidance. The idea was dropped.
+![octomap object detection](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/object_detection/octomap.png)
 
 ## Point Cloud Library
 An alternative for the object detection is PCL ([Point Cloud Library](http://pointclouds.org/)). This is a library which can be used for point cloud processing. The library contains useful functions to work with point clouds, and should be suitable for recognizing objects.
