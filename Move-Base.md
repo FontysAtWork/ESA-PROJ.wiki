@@ -4,6 +4,5 @@ The move_base package can be split into multiple components. We explain these co
 
 * [[Local planner | Local-Planner]]
 * [[Global planner | Global-Planner]]
-* [[Move base configuration | Move-Base-Config]]
 * [[Costmaps | Costmaps]]
 * [[Recovery behaviour | Recovery-Behaviour]]
