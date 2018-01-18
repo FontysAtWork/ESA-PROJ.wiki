@@ -2,7 +2,9 @@ A big part of the navigation stack is the ROS [move_base](http://wiki.ros.org/mo
 
 The move_base package can be split into multiple components. We explain these components on different wiki pages.
 
-* [[Local planner | Local-Planner]]
+* [[DWA Local planner | DWA-Local-Planner]]
+* [[Standard Local planner | Local-Planner]]
+* [[Alternative planners | Alternative-Planners]]
 * [[Global planner | Global-Planner]]
 * [[Costmaps | Costmaps]]
 * [[Recovery behaviour | Recovery-Behaviour]]
