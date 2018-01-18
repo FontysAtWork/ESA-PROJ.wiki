@@ -37,8 +37,9 @@ We tried to use [OctoMap](https://octomap.github.io/). We managed to get a world
 An alternative for the object detection is PCL ([Point Cloud Library](http://pointclouds.org/)). This is a library which can be used for point cloud processing. The library contains useful functions to work with point clouds, and should be suitable for recognizing objects.
 
 Besides PCL, we will keep using the realsense_camera ROS package. The realsense_camera ROS package is responsible for getting the camera input, which it will publish as `sensor_msgs/PointCloud` messages over multiple topics.
+![pcl example](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/object_detection/pcl.png)
 
-PCL proved not to contain object recognition functionality, so tabletop recognition would need to be re-implemented. This is more work than the project itself, so we need other alternatives.
+PCL proved not to contain a simple implementation for object recognition functionality. It is technically possible to implement object recognition using PCL, however this would take a lot of time. As we did not have that much time, we decided to look for an alternative.
 
 ## Intel RealSense SDK
 
