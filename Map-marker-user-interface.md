@@ -12,6 +12,10 @@ The main features of the application are:
 * Markers can be imported and exported using YAML files
 * Markers will be stored in the ROSPARAM
 
+UI overview
+
+<img src="https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Complete-overview.png" height="400" />
+
 ## How to use the application
 [How to use the user interface](How-to-use-the-interface).  
 [How the application is built](How-the-application-is-built).
