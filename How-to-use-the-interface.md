@@ -24,7 +24,7 @@ The checkmark is `Dynamically load image`. This checkmark is used to indicate wh
 
 ## Using the map
 
-After you've loaded in a map it fills the left side of the gui. There is a clickable overlay on the map and when clicked it calls a function to put the coordinates of the click in the marker and no go line section on the right. 
+After you've loaded in a map it fills the left side of the GUI. There is a clickable overlay on the map and when clicked it calls a function to put the coordinates of the click in the marker and no go line section on the right. 
 
 When you add a marker to the list, the marker will show up in the desired spot. This is in green for the shelf markers, light blue for the workstation markers, pink for the conveyor markers, orange for the waypoint markers and in purple for the precision markers. The robot itself is shown in a blue color. The current position of the robot has a box around it to show the size of the robot, the angle that the robot is positioned in and a arrow to indicate the direction. When a marker is selected in the view on the left the marker associated with it turns red. It will also create a box around the marker that shows the size, angle and direction of the marker. 
 
@@ -36,7 +36,7 @@ The size of the robot can be edited on the right side with the `Set robot size` 
 
 ![Whole marker section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Markers-full.png)
 
-Markers are used by the robot to find certain specific points within the map. The markers consist of five attributes. A name, a type, X position on the map, Y position on the map and an angle. Creating a marker is done in the `Markers` section of the gui. 
+Markers are used by the robot to find certain specific points within the map. The markers consist of five attributes. A name, a type, X position on the map, Y position on the map and an angle. Creating a marker is done in the `Markers` section of the GUI. 
 
 ![Markers left section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Markers-left.png)
 
@@ -44,7 +44,7 @@ At the top left of the `Marker` section is the spot where the current informatio
 
 At the right of the top left section is where the data of the markers are shown. When a new marker is selected these will reflect the data of the selected marker. The text in the four boxes is editable and can be configured for the marker of choice.
 
-On the image portion of the gui, the whole left side, there is an overlay that is clickable. When this overlay is clicked the X and Y position of the mouse, on the image portion, are gathered and put in the X and Y text boxes. These coordinates are still editable for the perfect position.
+On the image portion of the GUI, the whole left side, there is an overlay that is clickable. When this overlay is clicked the X and Y position of the mouse, on the image portion, are gathered and put in the X and Y text boxes. These coordinates are still editable for the perfect position.
 
 In the bottom of the left side is where you can view the list of the current markers. When selecting a new marker the details of the marker line shown in the top section. The marker is also selected in the image and it shows a box around the marker. This box is angled at the angle set within the marker and an arrow pointing in its direction. 
 
@@ -115,9 +115,9 @@ The information that is given to the robot by using the map_marker is the marker
 
 ![Connect to ROS master section](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Connect-to-ROS-master.png)
 
-Connecting to a ROS master is required to start the rest of the gui. This section of the gui is used to connect the gui to the ros master that is running. There are two ways to connect to a ROS master, either with the environment variables set in ROS or with a master url and host ip. Standard the environment variables are used and the textboxes are disabled. When the checkmark is deselected the option to use the remote ROS master becomes available. 
+Connecting to a ROS master is required to start the rest of the GUI. This section of the GUI is used to connect the GUI to the ROS master that is running. There are two ways to connect to a ROS master, either with the environment variables set in ROS or with a master URL and host IP. Standard the environment variables are used and the textboxes are disabled. When the checkmark is deselected the option to use the remote ROS master becomes available. 
 
-The `Connect` button uses the current settings of either using environment variables or the specified master and host to connect to the ROS master and initialize the ROS portion of the gui. 
+The `Connect` button uses the current settings of either using environment variables or the specified master and host to connect to the ROS master and initialize the ROS portion of the GUI. 
 
 ## Panic button
 The UI provides a software emergency stop button when something goes wrong. 
