@@ -118,3 +118,10 @@ The information that is given to the robot by using the map_marker is the marker
 Connecting to a ROS master is required to start the rest of the gui. This section of the gui is used to connect the gui to the ros master that is running. There are two ways to connect to a ROS master, either with the environment variables set in ROS or with a master url and host ip. Standard the environment variables are used and the textboxes are disabled. When the checkmark is deselected the option to use the remote ROS master becomes available. 
 
 The `Connect` button uses the current settings of either using environment variables or the specified master and host to connect to the ROS master and initialize the ROS portion of the gui. 
+
+## Panic button
+The UI provides a software emergency stop button when something goes wrong. 
+
+![panic button](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/map_marker/Panic-button.png)
+
+In short this stops the robot movement by killing movement messages to the wheels. For more information see the [[ Panic node|Panic-node ]] page.
