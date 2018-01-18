@@ -30,7 +30,7 @@ We explored several alternatives to replace ORK:
 
 ## Octomap
 
-We tried to use [OctoMap](https://octomap.github.io/). After some research we figured out it wasn't suitable for tabletop object recognition, as it's designed for area mapping and collision avoidance.
+We tried to use [OctoMap](https://octomap.github.io/). We managed to get a world model when we had a usable tf from the robot, but we didn't manage to find a way to make an object model from the world model, nor did we find an API option to separate the objects from the surfaces they are resting on. After some additional research we figured out OctoMap wasn't suitable for tabletop object recognition, as it's designed for area mapping and collision avoidance. The idea was dropped.
 
 ## Point Cloud Library
 An alternative for the object detection is PCL ([Point Cloud Library](http://pointclouds.org/)). This is a library which can be used for point cloud processing. The library contains useful functions to work with point clouds, and should be suitable for recognizing objects.
@@ -55,3 +55,9 @@ Still this seems to be a viable solution if the images are mapped correctly, as 
 
 Due to the completely integrated ORK solution not being available any more in ROS Kinetic we had to find another way. We explored several options to realize this and we decided that we could best continue with going the OpenCV matching method. The other methods weren’t suitable for recognizing objects or would need implementation of some complex functionality. Time constraints and lack of working available pre-existing solutions made it hard to finish implementing this solution in time. If this is to be used further, we’d recommend to continue with the OpenCV recognition and then to make a recognition model with some depth info.
 
+## Pending issues
+
+Some issues that still persists are related to the Intel RealSense packages and Ubuntu itself:
+
+* Depending on which kernel is used, some patches required may or may not work.
+* Depending on ROS and Ubuntu updates, some (ORK-related) packages might need unavailable dependencies. 
