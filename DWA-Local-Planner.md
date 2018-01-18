@@ -3,10 +3,10 @@ We currently use the [dwa_local_planner](http://wiki.ros.org/dwa_local_planner) 
 
 We’ve chosen to use the dwa_local_planner, there are several reasons for this. It
 is fairly well supported and kept up-to- date, is has support for holonomic type drives and in
-comparison to the trajectory_planner that was originally being used it allows for more
-freedom of movement making it possible to take full advantage of the omni wheels by driving
-backwards and sideways. From what we’ve read on the accuracy of this planner it exceeds
-the trajectory_planner [ROS Navigation Tuning Guide, 2016](http://kaiyuzheng.me/documents/navguide.pdf) and our own testing confirms this
+comparison to the trajectory_planner that was originally being used, it allows for more
+freedom of movement. This makes it possible to take full advantage of the omniwheels by driving
+backwards and sideways. From what we’ve read on the accuracy of this planner, it exceeds
+the trajectory_planner [ROS Navigation Tuning Guide, 2016](http://kaiyuzheng.me/documents/navguide.pdf) and our own testing confirms this. See the [movement research](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/doc/Movement%20Research%20report.pdf) for this.
 
 ## Configuration  
 
@@ -14,7 +14,7 @@ the trajectory_planner [ROS Navigation Tuning Guide, 2016](http://kaiyuzheng.me/
 The following parameters differ from their defaults.  
 
 ### Robot Configuration Parameters
-We changed acceleration and velocity limits because the KUKA robot draws an overcurrent when these were set to the defaults so we lowered these in an attempt to reduced this. If you're using a different robot you could try to change these, however be mindfull of the fact that these can't be to high because then the robot could be accelerating too fast to get accurate sensor data.  
+We changed acceleration and velocity limits because the KUKA robot overcurrents, when these were set to the defaults. We lowered these in an attempt to reduced this. If you're using a different robot you should try to change these to match the limits of your robot, however be keep in mind the fact that the values can't be too high, as the robot could be accelerating too fast to get accurate sensor data.  
 
 `~<name>/acc_lim_x (double, 1.0)`  
 The x acceleration limit of the robot in meters/sec^2
