@@ -29,4 +29,3 @@
     * [[Refbox receiver|Refbox receiver]]
     * [[Task handler|Task handler]]
     * [[Task executor|Task executor]]
-    * [[Map marker user interface|Map marker user interface]]
