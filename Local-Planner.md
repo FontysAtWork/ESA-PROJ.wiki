@@ -8,7 +8,7 @@ We currently use the [[DWA Local-Planner | DWA-Local-Planner]] instead of this o
 The following parameters differ from their defaults.  
 
 ### Robot Configuration Parameters
-We changed acceleration and velocity limits because the KUKA robot draws an overcurrent when these were set to the defaults so we lowered these in an attempt to reduced this. If you're using a different robot you could try to change these, however be mindfull of the fact that these can't be to high because then the robot could be accelerating too fast to get accurate sensor data.  
+We changed acceleration and velocity limits because the KUKA robot overcurrents, when these were set to the defaults. We lowered these in an attempt to reduced this. If you're using a different robot you should try to change these to match the limits of your robot, however be keep in mind the fact that the values can't be too high, as the robot could be accelerating too fast to get accurate sensor data.
 
 `~<name>/acc_lim_x (double, 0.5)`  
 The x acceleration limit of the robot in meters/sec^2
