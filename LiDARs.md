@@ -1,4 +1,4 @@
-The Light Detection And Ranging (LiDAR) sensors are the main source of localization for the Youbot. There are two LiDARs fitted on the Youbot (one on the front and one on the back). On the Youbot the UBG-04LX-F01 LiDAR sensors from Hokuyo are used. Relative to the center of the Youbot (or baselink in ROS terms) these LiDARs have the following offsets.
+The Light Detection And Ranging (LiDAR) sensors are the main source of localization for the Youbot. There are two LiDARs fitted on the Youbot (one on the front and one on the back). The UBG-04LX-F01 LiDAR sensors from Hokuyo are used. Relative to the center of the Youbot (or baselink in ROS terms) these LiDARs have the following offsets.
 
 | Position | Offset X | Offset Y | Offset Z | Offset yaw | Offset pitch | Offset roll |
 |----------|----------|----------|----------|------------|--------------|-------------|
@@ -20,15 +20,15 @@ In order for the LiDAR localization to work, ROS needs to know the position of t
    args="-0.335 0 -0.025 0 3.14 3.14 base_link hokuyo_back_link 100" />
 ```
 
-Note that the back laser has a rotation in the roll and pitch angles but not in the yaw (which would be the more logical and obvious choice). This however, resulted in strange behaviour (the back LiDAR data was slightly rotated in the yaw direction). It was possible to correct this by adjusting the yaw, but that would give a confusing setting for others. After examining the Youbot examples we noticed they rotated the pitch roll rotation instead.
+Note that the back laser has a rotation in the roll and pitch angles but not in the yaw (which would be the more logical and obvious choice). This however, resulted in strange behaviour (the back LiDAR data had a slight offset in the yaw direction). It was possible to correct this by adjusting the yaw angle, but that would create a setting which would be confusing others. After examining the Youbot examples we noticed they rotated the pitch and roll rotation instead.
 
 ## ROS driver selection
-The [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is deprecated and only supported up until ROS jade. That's why if the switch to ROS kinetic is made a replacement package will need to be integrated. [urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but this hasn't been tested yet.
+The [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is deprecated and only supported up until ROS jade. That's why, if the switch to ROS kinetic is made, a replacement package will need to be integrated. [urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but this hasn't been tested yet.
 
 **Update:** We've since moved to ROS Kinetic. We now use the [urg_node](http://wiki.ros.org/urg_node) for reading the LiDAR output. It is indeed a drop-in replacement for the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package.
 
 ## Remapping LiDAR topics
-The driver nodes for the LiDARs publish the information on separate ROS topics (`/scan_front` and `/scan_back`). However AMCL only excepts one source for laser scans. This means they need to be combined. We first approached this by using the laserscan_multi_merger node from the [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) package. 
+The driver nodes for the LiDAR sensors publish the information on separate ROS topics (`/scan_front` and `/scan_back`). However AMCL only expects one source for laser scans. This means they need to be combined. We first tried this by using the laserscan_multi_merger node from the [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) package. 
 
 ![Laserscan multi merger layout](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/lidars/laserscan_multi_merger%20lay-out.png)
 
@@ -43,7 +43,7 @@ As shown in the image the /scan_front and /scan_back topics are interpolated int
 </node>
 ```
 
-Though this seemed to work at first we noticed that over time a non-correctable drift in the rotation accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the Youbot gradually lost it's position in the map. It was most noticeable when rotating the Youbot in place. After a lot of troubleshooting we discovered that the interpolation algorithm in the laserscan_multi_merger node was the culprit. We decided to inspect the codebase of other teams for inspiration. Especially when we looked at the [hokuyo.launch](https://github.com/swarmlab/swarmlabatwork/blob/master/slaw_bringup/launch/hokuyo.launch) file from the Swarmlab@Work team we noticed they combined the topics with the [relay](http://wiki.ros.org/topic_tools/relay) node. 
+Though this seemed to work at first we noticed that over time a non-correctable drift in the rotation was accumulated. This drift was between the static map (from the map server) and the actual LiDAR scans. This means the Youbot gradually lost its position in the map. It was most noticeable when rotating the Youbot in place. After a lot of troubleshooting, we discovered that the interpolation algorithm in the laserscan_multi_merger node was the culprit. We decided to inspect the codebase of other teams for inspiration. Especially when we looked at the [hokuyo.launch](https://github.com/swarmlab/swarmlabatwork/blob/master/slaw_bringup/launch/hokuyo.launch) file from the Swarmlab@Work team we noticed they combined the topics with the [relay](http://wiki.ros.org/topic_tools/relay) node. 
 
 ![Combining LiDARs](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/lidars/combining_lidars.png)
 
