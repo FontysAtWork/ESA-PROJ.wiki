@@ -30,3 +30,5 @@ Previously the Fontys@Work team also participated. These are their codebases:
 
 * [Fontys@Work Youbot repository](https://github.com/Youbotfontysatwork/youbot_fontys)
 * [Fontys@Work Youbot interface](https://github.com/BasB1/youbot_interface)
+
+Our efforts of trying to clean it up and get it ready for building are in the [existing-repo branch](https://github.com/minhtrietdiep/ESA-PROJ/tree/existing-repo). 
