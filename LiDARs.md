@@ -1,4 +1,4 @@
-The Light Detection And Ranging (LiDAR) sensors are the main source of localization for the Youbot. There are two LiDARs fitted on the Youbot (one on the front and back). On the Youbot the UBG-04LX-F01 LiDAR sensors from Hokuyo are used. Relative to the center of the Youbot (or baselink in ROS terms) these LiDARs have the following offsets.
+The Light Detection And Ranging (LiDAR) sensors are the main source of localization for the Youbot. There are two LiDARs fitted on the Youbot (one on the front and one on the back). On the Youbot the UBG-04LX-F01 LiDAR sensors from Hokuyo are used. Relative to the center of the Youbot (or baselink in ROS terms) these LiDARs have the following offsets.
 
 | Position | Offset X | Offset Y | Offset Z | Offset yaw | Offset pitch | Offset roll |
 |----------|----------|----------|----------|------------|--------------|-------------|
@@ -6,7 +6,7 @@ The Light Detection And Ranging (LiDAR) sensors are the main source of localizat
 |  Back    |  0.335m  |    0m    |  -0.025m |   0 rad    |   3.14 rad   |   3.14 rad  |
 
 ## ROS transform publishers
-In order for the LiDAR localization to work ROS needs to know the position of the LiDARs in respect to the `base_link` transform frame. This is done by creating static transform publishers. They are created in the [lasers.template](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/youbot/faw/templates/youbot_hardware/lasers.template) file. 
+In order for the LiDAR localization to work, ROS needs to know the position of the LiDARs in respect to the `base_link` transform frame. This is done by creating static transform publishers. They are created in the [lasers.template](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/youbot/faw/templates/youbot_hardware/lasers.template) file. 
 
 ``` XML
 <!-- front laser -->
@@ -20,10 +20,10 @@ In order for the LiDAR localization to work ROS needs to know the position of th
    args="-0.335 0 -0.025 0 3.14 3.14 base_link hokuyo_back_link 100" />
 ```
 
-Note that the back laser has a rotation in the roll and pitch angles and not in the yaw (which would be the more logical and obvious choice). This however resulted in strange behaviour (the back LiDAR data was slightly rotated in the yaw direction). It was possible to correct this by adjusting the yaw. But that would give a confusing setting for others. After examining the Youbot examples we noticed they rotated the pitch roll rotation instead.
+Note that the back laser has a rotation in the roll and pitch angles but not in the yaw (which would be the more logical and obvious choice). This however, resulted in strange behaviour (the back LiDAR data was slightly rotated in the yaw direction). It was possible to correct this by adjusting the yaw, but that would give a confusing setting for others. After examining the Youbot examples we noticed they rotated the pitch roll rotation instead.
 
 ## ROS driver selection
-the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is depricated and only supported up until ROS jade. That's why if the switch to ROS kinetic is made a replacement package will need to be integrated, [urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but this hasn't been tested yet.
+The [hokuyo_node](http://wiki.ros.org/hokuyo_node) package is deprecated and only supported up until ROS jade. That's why if the switch to ROS kinetic is made a replacement package will need to be integrated. [urg_node](http://wiki.ros.org/urg_node) seems to be a suitable replacement but this hasn't been tested yet.
 
 **Update:** We've since moved to ROS Kinetic. We now use the [urg_node](http://wiki.ros.org/urg_node) for reading the LiDAR output. It is indeed a drop-in replacement for the [hokuyo_node](http://wiki.ros.org/hokuyo_node) package.
 
