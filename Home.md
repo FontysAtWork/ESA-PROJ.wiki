@@ -16,6 +16,15 @@ When the system setup is done look at the [[ Launch files page|Launch-files ]] f
 3. Run the module you want with `roslaunch faw <file>.launch`. For example, to run the navigation stack: `roslaunch faw nav_only.launch`
 4. Start [[the UI (instructions)|How-to-use-the-interface]] with `rosrun map_marker map_marker`.
 
+## Research
+A part of this project was doing research. We researched in three different categories for this project. 
+* [Navigation / movement stack](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/doc/Movement%20Research%20report.pdf)
+* [GUI lay-out / implementation](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/doc/Mapping%20interface%20Research%20report.pdf)
+* [Using camera vision to detect objects](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/doc/Vision%20Research%20report.pdf)
+
+The final reports for these categories are in PDF form and can be downloaded by clicking the links above.
+
+
 ## Other entries  
 Previously the Fontys@Work team also participated. These are their codebases:
 
