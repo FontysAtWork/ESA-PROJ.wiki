@@ -43,7 +43,7 @@ PCL proved not to contain a simple implementation for object recognition functio
 
 ## Intel RealSense SDK
 
-Intel also provides an SDK for RealSense object recognition. We had trouble getting the drivers to work properly and many of the documentation and usages were for an old version. Although we could find some [samples for ROS](https://github.com/IntelRealSense/realsense_samples_ros) and some [samples for object recognition](https://github.com/IntelRealSense/realsense_samples), we couldn't build them due to missing parts in the library installed by apt or even when compiling the library from source.
+Intel also provides a SDK for RealSense object recognition. We had trouble getting the drivers to work properly and many of the documentation and usages were for an old version. Although we could find some [samples for ROS](https://github.com/IntelRealSense/realsense_samples_ros) and some [samples for object recognition](https://github.com/IntelRealSense/realsense_samples), we couldn't build them due to missing parts in the library installed by apt or even when compiling the library from source.
 
 ## Manual recognition using OpenCV
 
