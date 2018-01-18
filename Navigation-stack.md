@@ -14,7 +14,7 @@ If you need a startingpoint for understanding the workings of the ROS navigation
     * [[IMU|IMU]]
     * [[Odometry|Odometry]]
   * [[Map Server|Map-Server]]
-  * [[Gmapping SLAM (creating the map)|Gmapping-Slam]]
+  * [[Gmapping SLAM (creating the map)|Gmapping SLAM (creating the map)]]
   * [[AMCL|Amcl]]
   * [[Joystick teleop|Joystick-teleop]]
   * [[Base controller|Base-controller]]
