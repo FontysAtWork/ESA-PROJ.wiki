@@ -7,6 +7,7 @@ The youbot has two options for a power source; external (via cable) **or** a bat
 <img src="https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/robot_hardware/24volt_power.jpg" width="600">
 
 When using a battery slide it into the left side of the youbot. Then connect the cable to the battery connector:
+
 <img src="https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/robot_hardware/battery.jpg" width="600">
 
 # Turn on
