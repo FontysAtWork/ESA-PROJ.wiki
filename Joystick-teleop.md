@@ -1,4 +1,4 @@
-At the moment we use a PS4 controller to drive around the robot. This ps4 controller is connected to the robot laptop via Bluetooth.
+At the moment we use a PS4 controller to drive the robot around. This ps4 controller is connected to the robot laptop via Bluetooth.
 
 The [`src/fontys_at_work/faw/config/ps3.config.yaml`](https://github.com/minhtrietdiep/ESA-PROJ/blob/master/src/fontys_at_work/faw/config/ps3.config.yaml) file is used for reading the controller parameters, and the nodes `youbot_joy_node` and `teleop_twist_joy` translate controller output to `cmd_vel` commands. This controller is used during mapping and to move the robot directly.
 
