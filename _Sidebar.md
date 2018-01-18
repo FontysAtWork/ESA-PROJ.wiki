@@ -22,7 +22,7 @@
 * [[Map marker user interface|Map-marker-user-interface]]
     * [[How to use the interface|How-to-use-the-interface]]
     * [[How the application is built|How-the-application-is-built]]
-* [[Object detection|Object-detection-and-recognition]]
+* [[Object detection|Object-detection]]
 * [[Custom nodes|custom-nodes]]
     * [[No-go map server|No-go-map-server]]
     * [[Panic node|Panic node]]
