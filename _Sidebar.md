@@ -7,6 +7,7 @@
   * [[Move base|Move-Base]]
     * [[DWA Local Planner|DWA-Local-Planner]]
     * [[Local Planner|Local-Planner]]
+    * [[Alternative Planners|Alternative-Planners]]
     * [[Global Planner|Global-Planner]]
     * [[Costmaps|Costmaps]]
     * [[Recovery behaviour|Recovery-Behaviour]]
