@@ -4,6 +4,6 @@ These tasks will be stored in a `std::vector<atwork_ros_msgs/Task.msg>` [(see at
 
 The diagram below shows the communication between the nodes.  
   
-![Panic node diagram](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/refbox/Refbox-Comm.png)
+![Refbox diagram](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/refbox/Refbox-Comm.png)
 
 At the moment we can only execute the Basic Navigation Test. The `do_vision` and the `move_arm` communication still needs to be implemented. Also the pause and the stop button of the refbox have to be implemented.
