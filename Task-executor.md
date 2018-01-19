@@ -1,8 +1,8 @@
-This node was made with one main function in mind, executing the tasks that are sent by the task handler. This task handler sends individual tasks on an action server and this node sends the corresponding actions to the arm/move_base/vision. 
+This node was made with one main function in mind, executing the tasks that are sent by the [task handler](https://github.com/minhtrietdiep/ESA-PROJ/wiki/Task-handler). This task handler sends individual tasks on an action server and this node sends the corresponding actions to the arm/move_base/vision. 
 
 The node provides a TaskAction class. This class provides the action server and the implementation of the related messages that the node has to send. It also houses the necessary markers that are needed to make the tasks work as they should. 
 
-Getting the markers into the program involves using a yaml file with markers in it. This is made by using the GUI and then using the same library that was created, nav_lib, read into the program and made into a vector containing these markers. 
+Getting the markers into the program involves using a yaml file with markers in it. This is made by using the [GUI](https://github.com/minhtrietdiep/ESA-PROJ/wiki/Map-marker-user-interface) and then using the same library that was created, nav_lib, read into the program and made into a vector containing these markers. 
 
 ## Navigation Task
 
@@ -13,3 +13,9 @@ When no marker is found to correspond to the Task it aborts the task by setting 
 ## Transportation task
 
 **This has not been implemented yet.**
+
+## Diagram
+
+The following diagram shows the communication between the nodes:
+
+![Refbox diagram](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/refbox/Refbox-Comm.png)
