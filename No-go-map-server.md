@@ -42,6 +42,8 @@ Publish interval of the map in seconds.
 
 ## Messages
 
+These messages have been moved into their own package named nogo-zone-map-server-msg. This is a package to provide these messages to all packages that need them. 
+
 ### nogo_zone_map_server/Line
 
 `x1` <br />
