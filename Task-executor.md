@@ -18,4 +18,4 @@ When no marker is found to correspond to the Task it aborts the task by setting 
 
 The following diagram shows the communication between the nodes:
 
-![Refbox diagram](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/refbox/Refbox-Comm.png)
+[[/img/refbox/Refbox-Comm.png | Refbox diagram]]

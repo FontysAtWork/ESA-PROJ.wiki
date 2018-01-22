@@ -31,13 +31,15 @@ We explored several alternatives to replace ORK:
 ## Octomap
 
 We tried to use [OctoMap](https://octomap.github.io/). We managed to get a world model when we had a usable tf from the robot, but we didn't manage to find a way to make an object model from the world model, nor did we find an API option to separate the objects from the surfaces they are resting on. After some additional research we figured out OctoMap wasn't suitable for tabletop object recognition, as it's designed for area mapping and collision avoidance. The idea was dropped.
-![octomap object detection](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/object_detection/octomap.png)
+
+[[/img/object_detection/octomap.png| Octomap object detection]]
 
 ## Point Cloud Library
 An alternative for the object detection is PCL ([Point Cloud Library](http://pointclouds.org/)). This is a library which can be used for point cloud processing. The library contains useful functions to work with point clouds, and should be suitable for recognizing objects.
 
 Besides PCL, we will keep using the realsense_camera ROS package. The realsense_camera ROS package is responsible for getting the camera input, which it will publish as `sensor_msgs/PointCloud` messages over multiple topics.
-![pcl example](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/object_detection/pcl.png)
+
+[[/img/object_detection/pcl.png|PCL Example]]
 
 PCL proved not to contain a simple implementation for object recognition functionality. It is technically possible to implement object recognition using PCL, however this would take a lot of time. As we did not have that much time, we decided to look for an alternative.
 

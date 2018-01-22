@@ -1,7 +1,7 @@
 ## Launchfile structure
 In order to simplify the startup of the robot in pre-competition and during the competition launch files have been created. 
 
-![-](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/launchfiles/launchfiles.png)
+[[/img/launchfiles/launchfiles.png|Launch file layout]]
 
 The structure of the launch files is divided into two separate categories (and also physical locations); generic and robot specific. Generic files are located in `src/fontys_at_work/faw/launch` and robot specific files are located in `src/[robot name]/[robot name]/launch` (for example `src/youbot/youbot/launch`). The primary reason is that we wanted our launch file structure to support multiple robot platforms. The launch files have the following content and goals:
 

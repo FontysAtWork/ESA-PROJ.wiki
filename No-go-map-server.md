@@ -1,12 +1,12 @@
 One requirement is that we can "tell" the robot what areas it cannot go into. These are called no-go zones. We want to continue using the current navigation stack, this means we want to use a [costmap](http://wiki.ros.org/costmap_2d) to mark the no-go zones. For more information about the costmap structure see the [[ Costmaps | Costmaps]] page. In our case we would like the following structure:
 
-![Costmap flow](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/keepout_map_server/costmap_flow.png)
+[[/img/keepout_map_server/costmap_flow.png | Costmap flow]]
 
 We want to enter (draw) no-go zones from the [[ GUI|Map-marker-user-interface]]. These should then be dynamically added to the costmap of the robot. Because the GUI uses pixel coordinates it would be nice to create an interface which accepts "drawing" pixel based. 
 
 ROS offers three different types of costmap: [static](http://wiki.ros.org/costmap_2d/hydro/staticmap), [obstacles](http://wiki.ros.org/costmap_2d/hydro/obstacles) and [inflation](http://wiki.ros.org/costmap_2d/hydro/inflation). From these the static costmap is the most suitable because it accepts a map as its input source. We already know how to work with maps (both in the GUI and navigation stack) and a map is in essence (in c++) an array of pixels. This would give the following structure:
 
-![no-go flow](https://raw.githubusercontent.com/wiki/minhtrietdiep/ESA-PROJ/img/keepout_map_server/keepout_flow.png)
+[[/img/keepout_map_server/keepout_flow.png|No-go flow]]
 
 ROS however doesn't have a node with this implementation. For this reason we create our own node (nogo_zone_map_server). This node supports drawing lines and squares on a map. It then publishes the map at a preset interval. 
 
