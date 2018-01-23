@@ -14,7 +14,7 @@ Unfortunately `rosdep` does not recognize all dependencies for some reason. Use 
 If you use ROS Kinetic (Ubuntu 16.04 LTS)
 ```bash
 sudo apt install ros-kinetic-teleop-twist-keyboard ros-kinetic-map-server ros-kinetic-convex-decomposition ros-kinetic-ivcon ros-kinetic-map-server ros-kinetic-laser-scan-matcher ros-kinetic-teleop-twist-joy gksu
- ros-kinetic-realsense-camera ros-kinetic-urg-node ros-kinetic-move-base ros-kinetic-octomap* 
+ ros-kinetic-realsense-camera ros-kinetic-urg-node ros-kinetic-move-base ros-kinetic-move-base-msgs ros-kinetic-octomap* 
 ```
 
 If you use ROS Indigo (Ubuntu 14.04 LTS)
