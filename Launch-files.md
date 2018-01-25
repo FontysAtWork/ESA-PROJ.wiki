@@ -35,7 +35,7 @@ Next, in the baxter package, we need to create the launch folder add the necessa
 
 What's in these launch files is up to the person(s) implementing it. But keep in mind that the original intention of the launch remains in tact. This creates a minimum implementation of the baxter robot. The next step is to extend the launch-files with robot specific nodes / launch files. 
 
-It is now possible to select the baxter robot by changing the `ROBOT` parameter in the setup.bash file (workspace folder). Then source the setup.bash file to change to the new platform.
+It is now possible to select the baxter robot by changing the `ROBOT` variable. Then source the setup.bash file to change to the new platform.
 
 `source devel/setup.bash`
 
