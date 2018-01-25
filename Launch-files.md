@@ -17,13 +17,10 @@ The structure of the launch files is divided into two separate categories (and a
 | map_create      | Robot_specific           | Start-up the robot driver, mapping sensors and mapping algorithm.                        |
 
 
-The selection of the robot is made in the setup.bash file (located in the workspace folder). This file contains the following user variables:
-
-
-| Variable | Option(s)  | Description                                                                                         |
-|----------|------------|-----------------------------------------------------------------------------------------------------|
-| ROBOT    | youbot     | Set the robot platform to use when launching.                                                       |
-| SIM      | true false | If true run in simulation mode (simulator launched separately) If false run on real robot platform. |
+The selection of the robot is made by exporting the ROBOT variable:
+``` bash
+export ROBOT=youbot
+```
 
 Note that the robot value needs to match the `[robot name]` in the robot specific path mentioned earlier.
 
