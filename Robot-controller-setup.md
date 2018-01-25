@@ -5,13 +5,12 @@ The current repository version uses ROS kinetic (Ubuntu 16.04). The [[ Navigatio
 ## Workspace
 Start by creating a catkin workspace. Then go in the src folder of the workspace, clone the repository and init all submodules:
 ``` bash
-git clone https://github.com/FontysAtWork/ESA-PROJ.git -b workspace-to-packages &&
-git submodule update --init --recursive
+git clone https://github.com/FontysAtWork/ESA-PROJ.git -b workspace-to-packages
 ```
 
-After cloning the repo go into the catkin workspace. Run `rosdep` to install dependencies:
-
+After cloning the repo go into the catkin workspace. Init all submodules and run `rosdep` to install dependencies:
 ```bash
+git submodule update --init --recursive
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
@@ -40,7 +39,7 @@ sudo apt-get install libmodbus-dev libclips-dev clips libclipsmm-dev protobuf-co
 Now build the project with `catkin_make`. Note: It is possible that the catkin_make process gives an error. In that case try to re-run catkin_make. 
 
 ```bash
-catkin_make && source setup.bash
+catkin_make && source devel/setup.bash
 ```
 
 ## Hokuyo LiDAR
