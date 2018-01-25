@@ -3,6 +3,12 @@
 The current repository version uses ROS kinetic (Ubuntu 16.04). The [[ Navigation stack|Navigation-stack ]] should be compatible with ROS indigo (Ubuntu 14.04). However the vision aspect is not. 
 
 ## Workspace
+Start by creating a catkin workspace. Then go in the src folder of the workspace, clone the repository and init all submodules:
+``` bash
+git clone https://github.com/FontysAtWork/ESA-PROJ.git -b workspace-to-packages &&
+git submodule update --init --recursive
+```
+
 After cloning the repo go into the catkin workspace. Run `rosdep` to install dependencies:
 
 ```bash
