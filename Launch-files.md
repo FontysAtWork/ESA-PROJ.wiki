@@ -40,13 +40,13 @@ What's in these launch files is up to the person(s) implementing it. But keep in
 
 It is now possible to select the baxter robot by changing the `ROBOT` parameter in the setup.bash file (workspace folder). Then source the setup.bash file to change to the new platform.
 
-`source setup.bash`
+`source devel/setup.bash`
 
 ## Pre-launch setup
 Before we can use the launch files we need to prepare our environment (once), build the packages using catkin_make and start the [[ robot hardware|youbot-hardware-setup ]]. For more information view the [[ Robot controller setup|Robot-controller-setup ]] page. Also we need to source the setup bash file using the following command (from the workspace):
 
 ``` bash
-source setup.bash
+source devel/setup.bash
 ```
 
 **Note:** When using multiple systems we need to execute some extra commands so they are able to communicate with each other:
@@ -68,14 +68,14 @@ roslaunch faw map_create.launch
 This launches the navigation stack with [[ gmapping_slam|Gmapping-Slam ]] and enables the user to manually drive around the robot using a [[ joypad|Joystick-teleop ]]. It is recommended to launch rviz using the command below (in a new terminal from the workspace). Please note that you need to source the setup bash file before running rviz. Otherwise the robot model is not correctly loaded. In rviz add the map and robotmodel to view the mapping progress clearly.
 
 ``` bash
-source setup.bash &&
+source devel/setup.bash &&
 roslaunch faw rviz.launch
 ```
 
 When the map looks good in rviz it's time to save it. To do so use the following commands (from the workspace in a separate terminal):
 
 ``` bash
-source setup.bash &&
+source devel/setup.bash &&
 roslaunch faw map_normal_save.launch
 ```
 
@@ -86,14 +86,14 @@ Now that we have a map of the arena we can start-up the robot in pre-competition
 On the robot we start the robot in pre-competition mode with the following launchfile:
 
 ``` bash
-source setup.bash &&
+source devel/setup.bash &&
 roslaunch faw pre_competition.launch
 ```
 
 When you are done create markers and no-go zones there is one last step, saving the no-go zones. This can be done with the following command (from a separate terminal).
 
 ``` bash
-source setup.bash &&
+source devel/setup.bash &&
 roslaunch faw map_nogo_save.launch
 ```
 
@@ -101,6 +101,6 @@ roslaunch faw map_nogo_save.launch
 Now that we have all the markers and no-go zones defined we can start the robot in competition mode. Note that currently this mode does not function. We did provide the launch file structure but didn't have time to implement the competition behaviour. 
 
 ``` bash
-source setup.bash &&
+source devel/setup.bash &&
 roslaunch faw competition.launch
 ```
